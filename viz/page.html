@@ -77,8 +77,8 @@ details b { color: var(--ink); font-weight: 600; }
 
 .big { font-size: clamp(76px, 14vw, 230px); line-height: .9; letter-spacing: -.06em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .proof p { margin-top: 18px; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; }
-.proof .roles { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 10px 44px; font-size: 19px; color: var(--muted); }
-.roles b { color: var(--ink); font-weight: 650; }
+.proof .roles { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 250px); gap: 40px; font-size: 18px; line-height: 1.4; color: var(--muted); }
+.roles b { display: block; margin-bottom: 4px; font-size: 24px; color: var(--ink); font-weight: 650; }
 
 footer { position: fixed; z-index: 3; inset: auto var(--edge) 24px; transition: opacity .35s, visibility 0s; }
 footer.off { opacity: 0; visibility: hidden; }
@@ -138,7 +138,11 @@ footer.off { opacity: 0; visibility: hidden; }
   <section data-step="Proof" class="proof" aria-label="Proof">
     <div class="big">114 of 120</div>
     <p>hidden pairs found, 0 false matches.<br><span class="soft">20 simulated datasets. Not yet tested on real people.</span></p>
-    <div class="roles"><span><b>Modal</b> turns posts into vectors</span><span><b>Maths</b> finds who and when</span><span><b>Claude</b> explains why</span></div>
+    <div class="roles">
+      <div><b>Modal</b>A cloud GPU turns each post into 384 numbers</div>
+      <div><b>Maths</b>Follows each path and finds when two people come closest</div>
+      <div><b>Claude</b>Reads their posts, then writes why they should meet now</div>
+    </div>
     <p>Meet before your paths split.</p>
   </section>
 </main>
