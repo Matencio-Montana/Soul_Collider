@@ -87,15 +87,7 @@ A Claude agent (tool use) runs the loop. The tools are Modal functions.
 | 15:00–15:30 | **Integrate:** real data goes into the visual, end-to-end run, then **scale N = 50 → 1000** (fallback: 300) | |
 | 15:30–16:00 | README, push the repo | Record the 2-minute demo |
 
-**Shared JSON schema**
-```json
-{
-  "people": [{"id": "A", "name": "...", "profile": "..."}],
-  "posts": [{"person": "A", "t": "2026-03-04", "text": "...", "vec": [...]}],
-  "traj": [{"person": "A", "t": "2026-03-04", "xyz": [0.1, 0.2, 0.3]}],
-  "collisions": [{"a": "A", "b": "C", "t_star": "2027-01-12", "d_star": 0.08, "reason": "..."}]
-}
-```
+**Shared JSON schema:** see [SCHEMA.md](SCHEMA.md).
 
 **Rules**
 - B starts on fake trajectories right away. Nobody waits for anybody.
