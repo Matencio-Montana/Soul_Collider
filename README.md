@@ -15,9 +15,9 @@ uv sync --locked
 uv run --locked python viz/page.py
 ```
 
-Then open `viz/out/demo.html` in a browser, click **Start**, and use the left and right arrow keys to move through the five steps. The space between two names is the distance between their interests in the 3D view, so the names slide together as their interests converge.
+Then open `viz/out/demo.html` in a browser, click **Start**, and use the left and right arrow keys to move through the steps. The space between two names is the distance between their interests in the 3D view, so the names slide together as their interests converge.
 
-For the second page, also run `uv run --locked python viz/match.py`. Then **Try it yourself** on the last step opens it: all matches, a profile from a simulated inbox, and **Find my match**, a replay of saved agent runs.
+For the last step, **Try it**, also run `uv run --locked python viz/match.py`. It shows all matches, a profile from a simulated inbox, and **Find my match**, a replay of saved agent runs.
 
 No account, key or internet connection is needed to view the page.
 

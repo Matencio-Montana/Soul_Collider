@@ -34,7 +34,7 @@ section { position: fixed; z-index: 2; inset: 76px var(--edge) 132px; display: f
   justify-content: center; pointer-events: none; visibility: hidden; opacity: 0; translate: 0 14px;
   transition: opacity .35s, translate .6s var(--ease), visibility 0s .35s; }
 section.on { visibility: visible; opacity: 1; translate: 0 0; transition-delay: .15s, .15s, 0s; }
-section button, section a, section details { pointer-events: auto; }
+section button, section details, section iframe { pointer-events: auto; }
 h1 { font-size: clamp(44px, 7.2vw, 118px); line-height: .98; letter-spacing: -.045em; font-weight: 680; max-width: 9.6em; text-wrap: balance; }
 h2 { font-size: clamp(38px, 5vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 680; text-wrap: balance; }
 h1 + .sim { margin-top: 26px; font-size: 21px; }
@@ -80,7 +80,8 @@ details b { color: var(--ink); font-weight: 600; }
 .proof .roles { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 270px); gap: 40px; font-size: 18px; line-height: 1.4; color: var(--muted); }
 .end { display: flex; align-items: center; gap: 36px; margin-top: 30px; }
 .proof .end > * { margin: 0; }
-.end a { text-decoration: none; }
+section.try { inset: 76px 0 0; }
+.try iframe { width: 100%; height: 100%; border: 0; }
 .roles b { display: block; margin-bottom: 4px; font-size: 24px; color: var(--ink); font-weight: 650; }
 
 footer { position: fixed; z-index: 3; inset: auto var(--edge) 24px; transition: opacity .35s, visibility 0s; }
@@ -146,7 +147,11 @@ footer.off { opacity: 0; visibility: hidden; }
       <div><b>Maths</b>Smooths vectors into trajectories, then solves for closest approach</div>
       <div><b>Claude</b>Tool-calling agent: retrieves posts as evidence, writes the intro</div>
     </div>
-    <div class="end"><p>Meet before your paths split.</p><a class="go" href="match.html">Try it yourself</a></div>
+    <div class="end"><p>Meet before your paths split.</p><button class="go" data-next>Try it yourself</button></div>
+  </section>
+
+  <section data-step="Try it" class="try" aria-label="Try it">
+    <iframe title="Find my match" data-src="match.html"></iframe>
   </section>
 </main>
 
@@ -268,7 +273,9 @@ function drawPair(p, t, main, clock) {
 }
 function draw(clock) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h); ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.clearRect(0, 0, w, h);
+  if (step === 5) return;  // the embedded page has its own 3D view
+  ctx.lineCap = ctx.lineJoin = 'round';
   if (step === 3) {
     const t = Math.max(0, T), who = u => at(whoPath(), u), other = u => at(W.partner_traj, u);
     D.path.forEach((_, i) => {
@@ -345,13 +352,15 @@ function toggle() { const [, stop] = bounds(); T >= stop - .01 ? replay(true) : 
 // ---- steps ----
 const sections = $$('section');
 if (!W) sections.splice(3, 1)[0].remove();
-const stepNo = i => W || i < 3 ? i : 4;  // without a what-if, Proof moves up one place
+const stepNo = i => W || i < 3 ? i : i + 1;  // without a what-if, Proof moves up one place
 let place = 0;
 function go(i) {
   place = Math.max(0, Math.min(sections.length - 1, i)); step = stepNo(place);
   sections.forEach((s, n) => s.classList.toggle('on', n === place));
   $$('nav button').forEach((b, n) => n === place ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-  $('footer').classList.toggle('off', step === 0 || step === 4);
+  $('footer').classList.toggle('off', step === 0 || step >= 4);
+  const app = $('.try iframe');
+  if (step >= 4 && !app.src) app.src = app.dataset.src;  // loads while Proof is on screen
   $('#pick').style.display = step === 3 ? 'none' : '';
   $('footer').classList.toggle('still', step === 2);
   if (step === 3) changed = false;

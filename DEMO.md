@@ -2,7 +2,7 @@
 
 Total: 120 seconds. Speak slowly. The words in the table are enough, do not add more.
 
-The demo is two pages. **Part 1** (`demo.html`) shows how it works. **Part 2** (`match.html`) shows the product for a user. The button **Try it yourself** on the Proof step opens part 2.
+The demo is one page, `demo.html`, with six steps. **Part 1** (Idea to Proof) shows how it works. **Part 2** (Try it) shows the product for a user. Keep `match.html` in the same folder: the Try it step loads it.
 
 In part 1, use **Right arrow**, **Next**, or a step name at the top right. We skip "What if" in the video, because Find my match shows the same idea.
 
@@ -23,7 +23,7 @@ In part 1, use **Right arrow**, **Next**, or a step name at the top right. We sk
 - [ ] You are on `main` with the latest version: `git switch main`, then `git pull`.
 - [ ] The data is valid: `uv run --locked python -m pipeline.check_data` prints `OK`.
 - [ ] Both pages are new: `uv run --locked python viz/page.py`, then `uv run --locked python viz/match.py`. Open `viz/out/demo.html`.
-- [ ] You went through both pages once. On the second page, you can see the chat on the right.
+- [ ] You went through all the steps once. On Try it, you can see the chat on the right.
 - [ ] The browser is full screen. Notifications are off. No `.env` file or key is on screen.
 - [ ] You read the script aloud once with a timer.
 - [ ] Last thing: open `viz/out/demo.html` again, so it starts at step 1.
@@ -39,7 +39,7 @@ In part 1, use **Right arrow**, **Next**, or a step name at the top right. We sk
 | Claude or the internet is down | Nothing to do. The intros are saved and the page works offline |
 | The page does not work | Use the backup view: `uv run --locked python -m pipeline.preview` |
 | "No saved run for this pair" | Choose **Zeke** and **Ben**, or **Priya** and **Jonas**. Only names with ✓ have a saved run |
-| The second page does not work | Skip it, and show **What if** on the first page |
+| Try it does not work | Open `viz/out/match.html` on its own, or show **What if** instead |
 | You pass 2 minutes | Skip Create my profile |
 
 **Never run a Claude agent before or during the demo.** It replaces the saved text.

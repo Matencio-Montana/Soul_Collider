@@ -4,7 +4,7 @@ Build the demo page: `uv run --locked python viz/page.py`, then open `viz/out/de
 
 It reads `data/data.json`, or `viz/fake/data.json` if that is missing. Use `--data <file>` for another file.
 
-The page has five steps: Idea, Paths, Meet, What if, Proof. Use the left and right arrow keys, or click **Next** or a step name. Space plays or pauses in Paths and What if.
+The page has six steps: Idea, Paths, Meet, What if, Proof, Try it. Try it loads `match.html`, so also run `uv run --locked python viz/match.py`. Use the left and right arrow keys, or click **Next** or a step name. Space plays or pauses in Paths and What if.
 
 | File | What it does |
 |---|---|
