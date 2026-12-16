@@ -41,13 +41,13 @@ def side(data, collision, key, row, weeks):
             "posts": [data.bank[b]["text"] for b in collision.get("evidence", {}).get(key, []) if b in data.bank]}
 
 
-def what_if(data, collision, branch):
+def what_if(data, collision, branch, row):
     """The what-if pair: three paths from today, one point per week."""
     other = collision["b"] if branch["person"] == collision["a"] else collision["a"]
     weeks = np.arange(len(branch["traj"]))
     path = {k: np.round(on_grid(branch[k], data.now, weeks), 4).tolist()
             for k in ("traj", "base_traj", "partner_traj")}
-    return {"id": collision["id"], "who": data.people[branch["person"]]["name"], "other": data.people[other]["name"],
+    return {"id": collision["id"], "rows": [row[collision[k]] for k in "ab" if collision[k] in row], "who": data.people[branch["person"]]["name"], "other": data.people[other]["name"],
             "trait": nice_topic(branch["trait"]), "instead": nice_topic(branch["instead_of"]),
             "meet": weeks_from(data.now, branch["t_star"]), "meetDate": nice_date(branch["t_star"]), **path}
 
@@ -60,7 +60,7 @@ def page_data(data):
               "before": nice_date(c["meet_before"]), "reason": (c.get("reason") or "").strip()}
              for n, c in enumerate(detected(data)[:TOP]) if c["a"] in row and c["b"] in row]
     return {"now": data.now.isoformat(), "firstWeek": int(weeks[0]), "path": np.round(path, 4).tolist(),
-            "pairs": pairs, "whatIf": next((what_if(data, c, b) for c, b in what_ifs(data)), None)}
+            "pairs": pairs, "whatIf": next((what_if(data, c, b, row) for c, b in what_ifs(data)), None)}
 
 
 def build_page(data):

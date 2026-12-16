@@ -193,7 +193,10 @@ let yaw = .7, pitch = .42;
 function goal() {
   if (step === 1) return { ...frameOf([...D.path[pair.a.row], ...D.path[pair.b.row]]), x: .5, y: .6, size: .3, dim: 1 };
   if (step === 2) return { ...frameOf([-8, -4, 0, pair.meet].flatMap(t => [person(pair.a.row, t), person(pair.b.row, t)])), x: .74, y: .45, size: .22, dim: 1 };
-  if (step === 3) return { ...frameOf([...W.traj, ...W.base_traj, ...W.partner_traj]), x: .5, y: .47, size: .24, dim: 1 };
+  if (step === 3) {  // centred on the pair, with the camera far enough back to keep the crowd in view
+    const { mid, r } = frameOf([...W.traj, ...W.base_traj, ...W.partner_traj]);
+    return { mid, r: crowd.r, x: .5, y: .47, size: .17 * crowd.r / r, dim: 1 };
+  }
   return { ...crowd, x: step ? .8 : .74, y: .5, size: step ? .42 : .52, dim: step ? .45 : 1 };
 }
 
@@ -261,6 +264,11 @@ function draw(clock) {
   ctx.clearRect(0, 0, w, h); ctx.lineCap = ctx.lineJoin = 'round';
   if (step === 3) {
     const t = Math.max(0, T), who = u => at(whoPath(), u), other = u => at(W.partner_traj, u);
+    D.path.forEach((_, i) => {
+      if (W.rows.includes(i)) return;
+      const p = person(i, t), [x, y] = project(p), words = y < h * .3 || y > h * .86 || (y > h * .66 && Math.abs(x - w / 2) < w * .2);
+      dot(p, GREY, 3.5, words ? .1 : .55);  // faint behind the words
+    });
     if (changed) line(W.base_traj, GREY, 2, .55, [2, 8]);
     line(span(other, 0, t), GOLD, 3.5, .9, [9, 8]);
     line(span(who, 0, t), GOLD, 4, 1, [9, 8]);
