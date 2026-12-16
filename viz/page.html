@@ -69,6 +69,8 @@ details div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; marg
 details ul { margin: 0; padding: 0; list-style: none; }
 details li { margin-top: 6px; }
 /* with the posts open, everything else shrinks so it still fits on one screen */
+body:has(.intro.on [open]) #pick { visibility: hidden; }
+.intro:has([open]) { bottom: 24px; justify-content: safe center; overflow-y: auto; }
 .intro:has([open]) h2 { font-size: 38px; }
 .intro:has([open]) .reason { font-size: 17px; margin-top: 14px; }
 .intro:has([open]) .by, .intro:has([open]) details { margin-top: 12px; }
