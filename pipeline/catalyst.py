@@ -10,7 +10,9 @@ Run: uv run --locked python -m pipeline.catalyst [--me p0012 --crush p0040] [--l
 import argparse
 import json
 import os
+import subprocess
 import sys
+import time
 from collections import Counter
 from datetime import timedelta
 from pathlib import Path
@@ -28,6 +30,7 @@ from pipeline.collisions import DATA, DIMS, RECENT, closest_approach, load_world
 from pipeline.paths import topic_positions
 
 OUT = DATA / "catalyst.json"
+RUNS = DATA / "catalyst"
 MAX_GUESSES, MAX_ROUNDS = 4, 3
 SHIFTS = branch.SHIFTS  # share of attention moved per week, smallest first
 
@@ -238,8 +241,8 @@ class Searcher:
         }
 
 
-def pick_pair(world, vecs):
-    """A default 'me' with no match, and a crush that some small change of mine can reach.
+def pick_pairs(world, vecs, n=1):
+    """'Me' with no match, and a crush that some small change of mine can reach. Each person once.
 
     branch.find_swaps knows such pairs; Claude is not told which change works.
     """
@@ -247,11 +250,43 @@ def pick_pair(world, vecs):
     a, b, t, d_now, d = closest_approach(world.x, world.v)
     met = set(a[branch.meets(t, d_now, d)]) | set(b[branch.meets(t, d_now, d)])
     taken = {c[k] for c in world.data["collisions"] for k in ("a", "b")}
+    pairs = []
     for swap in branch.find_swaps(world, spots3):
         me, crush = world.ids[swap["who"]], world.ids[swap["partner"]]
         if swap["who"] not in met and me not in taken and crush not in taken:
-            return me, crush
-    raise SystemExit("no free near-miss pair; pass --me and --crush")
+            pairs.append((me, crush))
+            taken |= {me, crush}
+            if len(pairs) == n:
+                return pairs
+    if not pairs:
+        raise SystemExit("no free near-miss pair; pass --me and --crush")
+    return pairs
+
+
+def pick_pair(world, vecs):
+    return pick_pairs(world, vecs, 1)[0]
+
+
+def run_many(pairs, gpu=False):
+    """One process per pair, all at once: they do not share a Modal app."""
+    RUNS.mkdir(exist_ok=True)
+    env = os.environ | {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    jobs = []
+    for me, crush in pairs:
+        out = RUNS / f"{me}_{crush}.json"
+        log = open(RUNS / f"{me}_{crush}.log", "w", encoding="utf-8")
+        cmd = [sys.executable, "-m", "pipeline.catalyst", "--me", me, "--crush", crush, "--out", str(out)]
+        jobs.append((me, crush, out, log, subprocess.Popen(cmd + ["--gpu"] * gpu, stdout=log, stderr=log, env=env)))
+    for me, crush, out, log, job in jobs:
+        job.wait()
+        log.close()
+        if job.returncode == 0:
+            plan = json.loads(out.read_text(encoding="utf-8"))
+            hit = next(g for g in plan["guesses"] if g["id"] == plan["plan"]["guess"])
+            print(f"{me} -> {crush}: {hit['give_up']} -> {hit['toward']}, meet {hit['t_star']}, "
+                  f"{len(plan['guesses'])} futures tested")
+        else:
+            print(f"{me} -> {crush}: failed, see {log.name}")
 
 
 def run(client, searcher):
@@ -279,12 +314,20 @@ def main(argv=None, client=None):
     parser.add_argument("--local", action="store_true", help="embed on this computer, not Modal")
     parser.add_argument("--gpu", action="store_true", help="T4 GPU on Modal (needs billing on the account)")
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--pairs", type=int, help="run this many solvable pairs at once, into data/catalyst/")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     world = load_world()
     vecs = np.load(DATA / "bank_vecs.npy")
+    if args.pairs:
+        started = time.perf_counter()
+        saved = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        pairs = [p for p in pick_pairs(world, vecs, args.pairs + 1) if p != (saved.get("me"), saved.get("crush"))]
+        run_many(pairs[:args.pairs], args.gpu)
+        print(f"{args.pairs} pairs in {time.perf_counter() - started:.0f}s")
+        return
     me, crush = (args.me, args.crush) if args.me and args.crush else pick_pair(world, vecs)
     searcher = Searcher(world, vecs, me, crush, args.local, args.gpu)
     print(f"me: {searcher.name(searcher.me)} ({me}), crush: {searcher.name(searcher.crush)} ({crush})")
