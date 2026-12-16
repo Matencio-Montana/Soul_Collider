@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Collider</title>
+<meta name="description" content="Introduces people by where their interests are heading.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='8' fill='%23e4572e'/%3E%3Ccircle cx='21' cy='16' r='8' fill='%2317bebb' fill-opacity='.85'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; --ground: #0c0e15; --ink: #f4f2ee; --muted: #a3a6b3; --line: #2b2f3c; --accent: #e4572e;
+  --edge: clamp(20px, 3.4vw, 56px); --ease: cubic-bezier(.2, .8, .2, 1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink);
+  font: 18px/1.5 "Segoe UI Variable Display", "SF Pro Display", "Segoe UI", system-ui, sans-serif; }
+::selection { background: var(--accent); color: var(--ground); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+h1, h2, p { margin: 0; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+
+header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between;
+  align-items: center; padding: 22px var(--edge); pointer-events: none; }
+header > * { pointer-events: auto; }
+.brand { font-weight: 650; }
+nav { display: flex; gap: clamp(12px, 2vw, 30px); }
+nav button { position: relative; padding: 6px 0; font-size: 16px; color: var(--muted); transition: color .3s; }
+nav button::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+nav button:hover, nav button[aria-current] { color: var(--ink); }
+nav button:hover::after, nav button[aria-current]::after { transform: scaleX(1); }
+
+section { position: fixed; z-index: 2; inset: 76px var(--edge) 132px; display: flex; flex-direction: column;
+  justify-content: center; pointer-events: none; visibility: hidden; opacity: 0; translate: 0 14px;
+  transition: opacity .35s, translate .6s var(--ease), visibility 0s .35s; }
+section.on { visibility: visible; opacity: 1; translate: 0 0; transition-delay: .15s, .15s, 0s; }
+section button, section details { pointer-events: auto; }
+h1 { font-size: clamp(44px, 7.2vw, 118px); line-height: .98; letter-spacing: -.045em; font-weight: 680; max-width: 9.6em; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 680; text-wrap: balance; }
+h1 + .sim { margin-top: 26px; font-size: 21px; }
+.soft { color: var(--muted); }
+.go { align-self: flex-start; margin-top: 40px; padding: 15px 30px; border-radius: 99px; font-weight: 650; font-size: 19px;
+  color: var(--ground); background: linear-gradient(90deg, var(--accent) 50%, var(--ink) 50%) 100% 0 / 202% 100%;
+  transition: background-position .5s var(--ease), scale .2s; }
+.go:hover { background-position: 0 0; }
+.go:active { scale: .97; }
+
+/* The space between the two names is the real gap between the two people. */
+.names { position: relative; height: 1.1em; margin-top: 6px; font-size: clamp(38px, 7vw, 112px); line-height: 1;
+  letter-spacing: -.045em; font-weight: 680; white-space: nowrap; }
+.names > div { position: absolute; top: 0; will-change: transform; }
+.names .l { right: 50%; text-align: right; }
+.names .r { left: 50%; }
+.names small { display: block; margin-top: 12px; font-size: clamp(14px, 1.45vw, 20px); line-height: 1.3; letter-spacing: 0; font-weight: 450; color: var(--muted); }
+.names i { position: absolute; left: 50%; top: .58em; width: 100vw; margin-left: -50vw; height: 3px; background: var(--accent); transform: scaleX(0); }
+#gapLabel { position: absolute; left: 50%; top: calc(clamp(38px, 7vw, 112px) + 14px); translate: -50% 0; font-size: 16px; line-height: 1.3; letter-spacing: 0; font-weight: 450; color: var(--muted); transition: opacity .4s; }
+.pairs { justify-content: flex-start; }
+.ask { margin-top: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+.ask .go { align-self: center; margin: 0; }
+.ask p { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; }
+
+.intro { max-width: min(620px, 46vw); }
+.intro .who { font-size: 22px; font-weight: 650; color: var(--accent); margin-bottom: 10px; }
+.intro .reason { margin-top: 24px; font-size: clamp(18px, 1.55vw, 23px); line-height: 1.45; }
+.intro .by { margin-top: 14px; font-size: 15px; color: var(--muted); }
+details { margin-top: 20px; font-size: 16px; }
+summary { cursor: pointer; width: max-content; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--accent); }
+details div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; margin-top: 12px; color: var(--muted); line-height: 1.4; }
+details ul { margin: 0; padding: 0; list-style: none; }
+details li { margin-top: 6px; }
+/* with the posts open, everything else shrinks so it still fits on one screen */
+.intro:has([open]) h2 { font-size: 38px; }
+.intro:has([open]) .reason { font-size: 17px; margin-top: 14px; }
+.intro:has([open]) .by, .intro:has([open]) details { margin-top: 12px; }
+.rest { margin-top: 12px; font-size: 17px; }
+details b { color: var(--ink); font-weight: 600; }
+
+.big { font-size: clamp(76px, 14vw, 230px); line-height: .9; letter-spacing: -.06em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.proof p { margin-top: 18px; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; }
+.proof .roles { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 10px 44px; font-size: 19px; color: var(--muted); }
+.roles b { color: var(--ink); font-weight: 650; }
+
+footer { position: fixed; z-index: 3; inset: auto var(--edge) 24px; transition: opacity .35s, visibility 0s; }
+footer.off { opacity: 0; visibility: hidden; }
+#pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin-bottom: 14px; min-height: 32px; }
+#pick button { display: flex; align-items: center; gap: 9px; padding: 4px 0; font-size: 15px; color: var(--muted); transition: color .3s; }
+#pick button::before { content: ""; width: 10px; height: 10px; border-radius: 9px; background: var(--c); transition: width .45s var(--ease); }
+#pick button:hover, #pick button[aria-pressed=true] { color: var(--ink); }
+#pick button:hover::before, #pick button[aria-pressed=true]::before { width: 26px; }
+.time { display: flex; align-items: center; gap: 22px; }
+#play { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--ground); transition: background .3s, scale .3s var(--ease); }
+#play:hover { background: var(--accent); scale: 1.1; }
+#play svg { width: 18px; height: 18px; fill: currentColor; }
+.track { position: relative; flex: 1; }
+#scrub { display: block; width: 100%; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#nowmark { position: absolute; top: 22px; font-size: 16px; line-height: 1.2; color: var(--muted); translate: -50% 0; }
+.still :is(#play, .track, #date) { visibility: hidden; }
+.next { flex: none; font-weight: 650; padding: 11px 24px; border-radius: 99px; border: 2px solid var(--ink); transition: background .3s, color .3s, translate .3s var(--ease); }
+.next:hover { background: var(--ink); color: var(--ground); translate: 4px 0; }
+#date { flex: none; width: 150px; font-size: 20px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#date small { display: block; font-size: 16px; font-weight: 450; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; } }
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="3D view: each dot is a simulated person, moving as their interests change"></canvas>
+
+<header>
+  <span class="brand">Soul Collider</span>
+  <nav aria-label="Steps"></nav>
+</header>
+
+<main>
+  <section data-step="Idea" aria-label="Idea">
+    <h1>We match people by where they’re going.</h1>
+    <p class="soft sim">__PEOPLE__ simulated people, six months of posts</p>
+    <button class="go" data-next>Start</button>
+  </section>
+
+  <section data-step="Paths" class="pairs" aria-label="Paths">
+    <div class="names" id="pairNames"><i></i><div class="l"><span></span><small></small></div><div class="r"><span></span><small></small></div><span id="gapLabel">how far apart their interests are</span></div>
+  </section>
+
+  <section data-step="Meet" class="intro" aria-label="Meet" aria-live="polite">
+    <p class="who"></p>
+    <h2></h2>
+    <p class="reason"></p>
+    <p class="by">Written by Claude from their posts. Sending is simulated.</p>
+    <details><summary>Full intro and posts</summary><p class="rest"></p><div></div></details>
+  </section>
+
+  <section data-step="What if" class="pairs" aria-label="What if">
+    <div class="names" id="ifNames"><i></i><div class="l"><span></span></div><div class="r"><span></span><small></small></div></div>
+    <div class="ask"><p aria-live="polite"></p><button class="go" id="swap"></button></div>
+  </section>
+
+  <section data-step="Proof" class="proof" aria-label="Proof">
+    <div class="big">114 of 120</div>
+    <p>hidden pairs found, 0 false matches.<br><span class="soft">20 simulated datasets. Not yet tested on real people.</span></p>
+    <div class="roles"><span><b>Modal</b> turns posts into vectors</span><span><b>Maths</b> finds who and when</span><span><b>Claude</b> explains why</span></div>
+    <p>Meet before your paths split.</p>
+  </section>
+</main>
+
+<footer>
+  <div id="pick" role="group" aria-label="Choose a pair"></div>
+  <div class="time">
+    <button id="play" aria-label="Play"></button>
+    <div class="track"><input id="scrub" type="range" step="0.01" aria-label="Time"><span id="nowmark">today</span></div>
+    <div id="date"></div>
+    <button class="next" data-next>Next</button>
+  </div>
+</footer>
+
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const first = n => n.split(' ')[0];
+const WHITE = '#f4f2ee', GREY = '#8d91a0', GOLD = '#ffc914';
+const START = D.firstWeek, END = START + D.path[0].length - 1;
+
+let pair = D.pairs[0], step = 0, T = START, playing = false, changed = false;
+
+// ---- positions, read between the weekly points ----
+const lerp = (a, b, k) => a + (b - a) * k;
+function at(path, i) {
+  const x = Math.max(0, Math.min(path.length - 1, i)), n = Math.min(path.length - 2, Math.floor(x)), k = x - n;
+  return [0, 1, 2].map(j => lerp(path[n][j], path[n + 1][j], k));
+}
+const person = (row, t) => at(D.path[row], t - START);
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+const gapOf = (p, t) => dist(person(p.a.row, t), person(p.b.row, t));
+for (const p of D.pairs) {
+  p.max = 0;
+  for (let t = START; t <= END; t++) p.max = Math.max(p.max, gapOf(p, t));
+}
+const W = D.whatIf;
+const whoPath = () => changed ? W.traj : W.base_traj;
+const ifGap = (path, t) => dist(at(path, t), at(W.partner_traj, t));
+const ifEnd = W ? W.traj.length - 1 : 0;
+const ifMax = W ? Math.max(...W.traj.flatMap((_, t) => [ifGap(W.traj, t), ifGap(W.base_traj, t)])) : 1;
+
+// ---- camera ----
+function frameOf(points) {
+  const mid = [0, 1, 2].map(j => (Math.min(...points.map(p => p[j])) + Math.max(...points.map(p => p[j]))) / 2);
+  return { mid, r: Math.max(...points.map(p => dist(p, mid))) };
+}
+const crowd = frameOf(D.path.flat());
+const cam = { mid: [...crowd.mid], r: crowd.r, x: .5, y: .5, dim: 1 };
+let yaw = .7, pitch = .42;
+function goal() {
+  if (step === 1) return { ...frameOf([...D.path[pair.a.row], ...D.path[pair.b.row]]), x: .5, y: .6, size: .3, dim: 1 };
+  if (step === 2) return { ...frameOf([-8, -4, 0, pair.meet].flatMap(t => [person(pair.a.row, t), person(pair.b.row, t)])), x: .74, y: .45, size: .22, dim: 1 };
+  if (step === 3) return { ...frameOf([...W.traj, ...W.base_traj, ...W.partner_traj]), x: .5, y: .47, size: .24, dim: 1 };
+  return { ...crowd, x: step ? .8 : .74, y: .5, size: step ? .42 : .52, dim: step ? .45 : 1 };
+}
+
+// ---- drawing ----
+const canvas = $('#scene'), ctx = canvas.getContext('2d');
+let w = 0, h = 0, dpr = 1;
+function resize() {
+  dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+}
+function project(p) {
+  const [x, y, z] = p.map((v, j) => (v - cam.mid[j]) / cam.r);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - y * sy, y1 = x * sy + y * cy, depth = y1 * cp - z * sp, k = 3.2 / Math.max(.8, 3.2 + depth);
+  const s = cam.size * Math.min(w * .75, h) * k * 1.25;
+  return [cam.x * w + x1 * s, cam.y * h - (y1 * sp + z * cp) * s, k];
+}
+function line(points, color, width, alpha, dash = []) {
+  if (points.length < 2) return;
+  ctx.globalAlpha = alpha * cam.dim; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+  ctx.beginPath();
+  points.forEach((p, i) => { const [x, y] = project(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.stroke(); ctx.setLineDash([]);
+}
+function dot(p, color, r, alpha = 1) {
+  const [x, y, k] = project(p);
+  ctx.globalAlpha = alpha * cam.dim; ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x, y, r * k, 0, 7); ctx.fill();
+  return [x, y];
+}
+function span(get, from, to) {
+  if (to <= from) return [];
+  const out = [get(from)];
+  for (let t = Math.floor(from) + 1; t < to; t++) out.push(get(t));
+  return [...out, get(to)];
+}
+function tag(text, xy, other) {
+  const right = xy[0] >= other[0];
+  ctx.globalAlpha = cam.dim; ctx.fillStyle = WHITE; ctx.font = `600 16px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.textAlign = right ? 'left' : 'right';
+  ctx.fillText(text, xy[0] + (right ? 16 : -16), xy[1] + (xy[1] >= other[1] ? 18 : -8));
+}
+function ring(p, color, near, clock) {
+  if (near <= 0) return;
+  const [x, y] = project(p);
+  for (const shift of [0, .5]) {
+    const k = calm ? .5 : (clock / 2200 + shift) % 1;
+    ctx.globalAlpha = (1 - k) * near * .8 * cam.dim; ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(x, y, 14 + k * 62, 0, 7); ctx.stroke();
+  }
+}
+function drawPair(p, t, main, clock) {
+  for (const s of [p.a, p.b]) {
+    const get = u => person(s.row, u), from = main && step === 1 ? START : Math.max(START, t - 8);
+    line(span(get, from, Math.min(t, 0)), p.color, main ? 3.5 : 2, main ? .95 : .6);
+    line(span(get, Math.max(0, from), t), p.color, main ? 3.5 : 2, main ? .95 : .6, [9, 8]);
+  }
+  const a = person(p.a.row, t), b = person(p.b.row, t);
+  ring(a.map((v, j) => (v + b[j]) / 2), p.color, 1 - Math.abs(t - p.meet) / 1.5, clock);
+  const xa = dot(a, p.color, main ? 9 : 5.5), xb = dot(b, p.color, main ? 9 : 5.5);
+  if (main && step === 1 && dist([...xa, 0], [...xb, 0]) > 50) { tag(first(p.a.name), xa, xb); tag(first(p.b.name), xb, xa); }
+}
+function draw(clock) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h); ctx.lineCap = ctx.lineJoin = 'round';
+  if (step === 3) {
+    const t = Math.max(0, T), who = u => at(whoPath(), u), other = u => at(W.partner_traj, u);
+    if (changed) line(W.base_traj, GREY, 2, .55, [2, 8]);
+    line(span(other, 0, t), GOLD, 3.5, .9, [9, 8]);
+    line(span(who, 0, t), GOLD, 4, 1, [9, 8]);
+    if (changed) ring(at(W.traj, W.meet), GOLD, 1 - Math.abs(t - W.meet) / 1.2, clock);
+    const a = dot(who(t), GOLD, 10), b = dot(other(t), GOLD, 10);
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 50) { tag(first(W.who), a, b); tag(first(W.other), b, a); }
+    return;
+  }
+  const t = step === 0 || step === 4 ? ambient : T, all = step === 0 || step === 4;
+  const shown = new Set((all ? D.pairs : [pair]).flatMap(p => [p.a.row, p.b.row]));
+  D.path.forEach((_, i) => {
+    if (shown.has(i) || step === 2) return;
+    const p = person(i, t), [x, y] = project(p), words = all ? x < w * .62 : y < h * .34;
+    dot(p, GREY, all ? 4 : 3, words ? .15 : all ? .75 : .4);
+  });
+  for (const p of all ? D.pairs : [pair]) drawPair(p, t, !all, clock);
+}
+
+// ---- the two names ----
+function spread(el, gap) {
+  const [line, l, r] = el.children, free = el.clientWidth - l.offsetWidth - r.offsetWidth;
+  const space = Math.max(28, gap * free);
+  // centred as one group; at full distance both names touch the page margins
+  const off = (l.offsetWidth - r.offsetWidth) / 2 * gap + (l.firstChild.offsetWidth - r.firstChild.offsetWidth) / 2 * (1 - gap);
+  l.style.transform = `translateX(${off - space / 2}px)`; r.style.transform = `translateX(${off + space / 2}px)`;
+  line.style.transform = `translateX(${off}px) scaleX(${Math.max(0, space - 44) / innerWidth})`;
+  return space;
+}
+// room for the longest topics, so the names do not jump when the topics change
+function fit(div, topics) {
+  ctx.font = `450 ${getComputedStyle(div.querySelector('small')).fontSize} ${getComputedStyle(div).fontFamily}`;
+  div.style.minWidth = Math.ceil(Math.max(...topics.map(t => ctx.measureText(t).width))) + 4 + 'px';
+}
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+function words() {
+  if (step === 1) {
+    const el = $('#pairNames'), [, l, r] = el.children, n = Math.round(Math.min(0, T) - START);
+    setText(l.children[1], pair.a.topics[n]); setText(r.children[1], pair.b.topics[n]);
+    $('#gapLabel').style.opacity = spread(el, gapOf(pair, T) / pair.max) > 300 ? 1 : 0;
+  }
+  if (step === 3) {
+    spread($('#ifNames'), ifGap(whoPath(), Math.max(0, T)) / ifMax);
+    setText($('#ifNames .r small'), changed ? W.trait : W.instead);
+    const done = T >= (changed ? W.meet : ifEnd) - .05;
+    setText($('.ask p'), done ? changed ? `Now they meet, around ${W.meetDate}.` : 'They miss each other.' : '');
+    $('#swap').style.visibility = done || changed ? '' : 'hidden';
+  }
+  const day = new Date(D.now + 'T12:00:00Z'); day.setUTCDate(day.getUTCDate() + Math.round(T * 7));
+  const label = day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const kind = Math.abs(T) < .07 ? 'today' : T > 0 ? 'prediction' : 'past posts';
+  const html = `${label}<small>${kind}</small>`;
+  if ($('#date').innerHTML !== html) $('#date').innerHTML = html;
+  $('#scrub').value = T;
+}
+
+// ---- time ----
+const bounds = () => step === 3 ? [0, changed ? W.meet : ifEnd, ifEnd] : [START, pair.meet, END];
+function setPlaying(on) {
+  playing = on;
+  $('#play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  $('#play').innerHTML = on ? '<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>' : '<svg viewBox="0 0 18 18"><path d="M4 1.5v15L16.5 9z"/></svg>';
+}
+// with reduced motion the result shows at once, and Play still plays when asked
+function replay(asked) { const [from, stop] = bounds(), still = calm && !asked; T = still ? stop : from; setPlaying(!still); }
+function toggle() { const [, stop] = bounds(); T >= stop - .01 ? replay(true) : setPlaying(!playing); }
+
+// ---- steps ----
+const sections = $$('section');
+if (!W) sections.splice(3, 1)[0].remove();
+const stepNo = i => W || i < 3 ? i : 4;  // without a what-if, Proof moves up one place
+let place = 0;
+function go(i) {
+  place = Math.max(0, Math.min(sections.length - 1, i)); step = stepNo(place);
+  sections.forEach((s, n) => s.classList.toggle('on', n === place));
+  $$('nav button').forEach((b, n) => n === place ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  $('footer').classList.toggle('off', step === 0 || step === 4);
+  $('#pick').style.display = step === 3 ? 'none' : '';
+  $('footer').classList.toggle('still', step === 2);
+  if (step === 3) changed = false;
+  if (step === 1 || step === 3) replay();
+  if (step === 2) { T = pair.meet; setPlaying(false); }
+  show();
+}
+function show() {
+  const color = step === 3 ? GOLD : pair.color;
+  document.documentElement.style.setProperty('--accent', color);
+  const [from, , to] = bounds();
+  $('#scrub').min = from; $('#scrub').max = to;
+  $('#nowmark').style.left = `calc(8px + (100% - 16px) * ${(0 - from) / (to - from)})`;
+  $('#nowmark').style.translate = step === 3 ? '-8px 0' : '';
+  $$('#pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === pair.id));
+  const [, l, r] = $('#pairNames').children;
+  l.children[0].textContent = first(pair.a.name); r.children[0].textContent = first(pair.b.name);
+  fit(l, pair.a.topics); fit(r, pair.b.topics);
+  $('.intro .who').textContent = `${pair.a.name} + ${pair.b.name}`;
+  $('.intro h2').textContent = `Meet before ${pair.before}`;
+  const [lead, ...rest] = pair.reason.split(/(?<=[.!?]) +/);
+  $('.intro .reason').textContent = lead || 'Intro not written yet.';
+  $('.intro .rest').textContent = rest.join(' ');
+  $('.intro .by').hidden = !pair.reason;
+  $('.intro details').open = false;
+  $('.intro details div').replaceChildren(...[pair.a, pair.b].map(s => {
+    const ul = document.createElement('ul');
+    for (const text of [s.name, ...s.posts]) { const li = document.createElement('li'); li.textContent = text; ul.append(li); }
+    const b = document.createElement('b'); b.textContent = s.name; ul.firstChild.replaceChildren(b);
+    return ul;
+  }));
+  if (W) $('#swap').textContent = changed ? 'Undo the change' : `What if ${first(W.who)} swapped ${W.instead} for ${W.trait}?`;
+}
+
+sections.forEach((s, i) => {
+  const b = document.createElement('button'); b.textContent = s.dataset.step; b.onclick = () => go(i); $('nav').append(b);
+});
+for (const p of D.pairs) {
+  const b = document.createElement('button'); b.dataset.id = p.id; b.style.setProperty('--c', p.color);
+  b.textContent = `${first(p.a.name)} + ${first(p.b.name)}`;
+  b.onclick = () => { pair = p; step === 1 ? replay() : T = p.meet; show(); };
+  $('#pick').append(b);
+}
+if (W) { const [, l, r] = $('#ifNames').children; l.children[0].textContent = first(W.other); r.children[0].textContent = first(W.who); }
+$$('[data-next]').forEach(b => b.onclick = () => go(place + 1));
+$('#swap').onclick = () => { changed = !changed; replay(); show(); };
+$('#play').onclick = toggle;
+$('#scrub').oninput = e => { setPlaying(false); T = +e.target.value; };
+$('#scrub').onpointerup = e => e.target.blur();  // so the arrow keys change step again
+addEventListener('click', e => { if (e.detail) e.target.closest('button')?.blur(); });  // keys keep working after a click
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.id === 'scrub') return;
+  if (e.key === 'ArrowRight') go(place + 1);
+  else if (e.key === 'ArrowLeft') go(place - 1);
+  else if (e.key === ' ' && (step === 1 || step === 3) && !e.target.matches('button, summary')) { e.preventDefault(); toggle(); }
+});
+addEventListener('keyup', e => { if (e.key === ' ' && (step === 1 || step === 3) && !e.target.matches('button, summary')) e.preventDefault(); });
+let drag = null;
+canvas.onpointerdown = e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => {
+  if (!drag) return;
+  yaw += (e.clientX - drag[0]) * .006; pitch = Math.max(-1.2, Math.min(1.4, pitch + (e.clientY - drag[1]) * .006));
+  drag = [e.clientX, e.clientY];
+};
+canvas.onpointerup = canvas.onpointercancel = () => drag = null;
+addEventListener('resize', resize);
+
+// ---- one clock ----
+let last = 0, ambient = calm ? 0 : START;
+function tick(clock) {
+  const dt = Math.min(.1, (clock - last) / 1000); last = clock;
+  if (!calm) {
+    if (!drag) yaw += dt * .05;
+    ambient += dt * 2.2; if (ambient > END) ambient = START;
+  }
+  if (playing) {
+    const [from, stop] = bounds();
+    T = Math.min(stop, T + dt * (stop - from) / (step === 3 ? 5 : 12));
+    if (T >= stop) setPlaying(false);
+  }
+  const g = goal(), k = calm || !cam.size ? 1 : 1 - Math.exp(-dt * 3.2);
+  for (const key of ['r', 'x', 'y', 'dim', 'size']) cam[key] = lerp(cam[key] || 0, g[key], k);
+  cam.mid = cam.mid.map((v, j) => lerp(v, g.mid[j], k));
+  draw(clock); words();
+  requestAnimationFrame(tick);
+}
+resize(); go(Math.max(0, +location.hash.slice(1) - 1 || 0)); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

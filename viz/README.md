@@ -1,7 +1,14 @@
 # viz (B)
 
-Build the demo page: `uv run --locked python viz/page.py` → `viz/out/demo.html` (offline, open in a browser).
+Build the demo page: `uv run --locked python viz/page.py`, then open `viz/out/demo.html` in a browser. It is one file and works offline.
+
 It reads `data/data.json`, or `viz/fake/data.json` if that is missing. Use `--data <file>` for another file.
 
-Open the page, click **Play**, and choose a pair in the list to see its intro card. A pair without an intro shows "reason pending".
-If `data.json` has a "what if" in `branches`, the page shows it too.
+The page has five steps: Idea, Paths, Meet, What if, Proof. Use the left and right arrow keys, or click **Next** or a step name. Space plays or pauses in Paths and What if.
+
+| File | What it does |
+|---|---|
+| `page.py` | Prepares the data and puts it into the page |
+| `page.html` | The page itself: canvas and plain JavaScript |
+| `animation.py` | The path maths the page uses, and the earlier Plotly figure |
+| `load.py` | Reads `data.json` |

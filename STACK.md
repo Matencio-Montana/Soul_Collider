@@ -40,12 +40,13 @@ Run everything with `uv run --locked python <file>`.
 | Embedding libraries | sentence-transformers / transformers / PyTorch | 6.3.0 / 5.27.1 / 2.15.0 |
 | Maths, smoothing, splines | NumPy / SciPy | 2.5.5 / 1.18.1 |
 | PCA | scikit-learn | 1.10.0 |
-| 3D visual | Plotly | 7.2.0 |
+| Demo page | HTML canvas and plain JavaScript | no library |
+| Backup 3D view | Plotly | 7.2.0 |
 | Tests | pytest | 9.2.0 |
 
 - **Agent loop:** the `anthropic` SDK's tool runner, with our own Python functions as tools. No agent framework.
 - **Storage:** plain files in `data/`, in the format described in [SCHEMA.md](SCHEMA.md). No database.
-- **Visual:** one offline Plotly page. `viz/page.py` reads `data/data.json` and writes `viz/out/demo.html`.
+- **Visual:** one offline page, drawn on a canvas with plain JavaScript. `viz/page.py` puts the data from `data/data.json` into the page and writes `viz/out/demo.html`. Plotly is only used for the backup view (`pipeline.preview`). `viz/animation.py` holds the path maths the page uses, and still holds the earlier Plotly figure.
 
 ## Where things run
 

@@ -15,7 +15,7 @@ uv sync --locked
 uv run --locked python viz/page.py
 ```
 
-Then open `viz/out/demo.html` in a browser and click **Play**. Each dot is a person. The coloured pairs move towards each other and meet. Choose a pair in the list on the right to read Claude's intro and the posts behind it.
+Then open `viz/out/demo.html` in a browser, click **Start**, and use the left and right arrow keys to move through the five steps. The space between two names is the distance between their interests in the 3D view, so the names slide together as their interests converge.
 
 No account, key or internet connection is needed to view the page.
 
@@ -89,6 +89,7 @@ The embeddings, paths, collisions and predictions are all computed. The detector
 
 - **Claude** (`claude-opus-5-5`): the agent and its intros
 - **Modal**: embeddings on a cloud GPU (T4)
-- **Python, NumPy, scikit-learn, Plotly**: paths, detection and the 3D view
+- **Python, NumPy, scikit-learn**: paths and detection
+- **Canvas and plain JavaScript**: the demo page (Plotly is only used for the backup view)
 
 More detail: [PIPELINE.md](PIPELINE.md) (original plan, some parts were cut), [SCHEMA.md](SCHEMA.md) (data format), [STACK.md](STACK.md) (exact versions).
