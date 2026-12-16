@@ -1,0 +1,42 @@
+{
+ "simulated": true,
+ "name": "Maya Ferreira",
+ "before": [
+  "hiking",
+  "photography",
+  "running"
+ ],
+ "lately": [
+  "climbing",
+  "ceramics"
+ ],
+ "evidence": {
+  "hiking": [
+   "e01"
+  ],
+  "photography": [
+   "e02"
+  ],
+  "running": [
+   "e03"
+  ],
+  "climbing": [
+   "e08",
+   "e11"
+  ],
+  "ceramics": [
+   "e09",
+   "e12"
+  ]
+ },
+ "opened": [
+  "e01",
+  "e02",
+  "e03",
+  "e08",
+  "e09",
+  "e11",
+  "e12"
+ ],
+ "explanation": "I've saved Maya's profile: in the summer she was into hiking, photography and running, and lately she's taken up climbing and ceramics, based on her new bouldering gym membership and her pottery classes this autumn."
+}

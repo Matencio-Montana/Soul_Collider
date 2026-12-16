@@ -1,0 +1,23 @@
+{
+ "simulated": true,
+ "note": "Simulated inbox for a simulated person. No real account, no real emails.",
+ "name": "Maya Ferreira",
+ "today": "2026-12-16",
+ "emails": [
+  {"id": "e01", "from": "Peak Trails Club <hello@peaktrails.example>", "subject": "Your June hike: Snowdon sunrise route", "date": "2026-06-14", "body": "Thanks for joining Saturday's sunrise hike up Snowdon. Photos from the summit are in the club album. Next walk: the Brecon ridge, 12 July."},
+  {"id": "e02", "from": "LensWorks <orders@lensworks.example>", "subject": "Order confirmed: 35mm prime lens", "date": "2026-06-20", "body": "Your order for the 35mm f/1.8 prime lens has shipped. Tip: try it on your next landscape walk at golden hour."},
+  {"id": "e03", "from": "Parkrun <noreply@parkrun.example>", "subject": "Your result: 5k in 26:41", "date": "2026-07-04", "body": "Well done Maya, a new personal best at Victoria Park parkrun: 26:41. See you next Saturday at 9am."},
+  {"id": "e04", "from": "Bank Notifications <alerts@bank.example>", "subject": "Your monthly statement is ready", "date": "2026-07-01", "body": "Your statement for June is now available in online banking."},
+  {"id": "e05", "from": "Peak Trails Club <hello@peaktrails.example>", "subject": "Photo contest: best mountain shot", "date": "2026-07-22", "body": "Your photo 'Fog over Llyn Llydaw' made the shortlist of our members' mountain photo contest. Voting closes Friday."},
+  {"id": "e06", "from": "Streamflix <info@streamflix.example>", "subject": "New this week on Streamflix", "date": "2026-08-10", "body": "Three new series this week. Continue watching where you left off."},
+  {"id": "e07", "from": "Parkrun <noreply@parkrun.example>", "subject": "Milestone: 25 parkruns", "date": "2026-08-29", "body": "Congratulations, you completed your 25th parkrun. Your free milestone T-shirt is on its way."},
+  {"id": "e08", "from": "The Boulder Shed <members@bouldershed.example>", "subject": "Your bouldering gym membership is active", "date": "2026-10-03", "body": "Welcome to The Boulder Shed. Your monthly membership starts today. Intro to bouldering technique: Tuesdays 7pm, free for new members."},
+  {"id": "e09", "from": "Clay Corner Studio <book@claycorner.example>", "subject": "Pottery workshop: you're booked", "date": "2026-10-18", "body": "You're booked on 'Wheel throwing for beginners', four Sunday mornings from 25 October. Aprons provided, bring clothes you don't mind getting muddy."},
+  {"id": "e10", "from": "Rail Tickets <tickets@rail.example>", "subject": "Your e-ticket: London to Bristol", "date": "2026-10-28", "body": "Your e-ticket for 7 November is attached. Show it on your phone at the gate."},
+  {"id": "e11", "from": "The Boulder Shed <members@bouldershed.example>", "subject": "You climbed your first V3!", "date": "2026-11-12", "body": "Your logbook shows your first V3 this week. Ready for more? Our lead climbing course for members starts in January."},
+  {"id": "e12", "from": "Clay Corner Studio <book@claycorner.example>", "subject": "Your bowls are out of the kiln", "date": "2026-11-20", "body": "Your glazed bowls came out of the kiln this morning. Pick them up any time this week. Open studio sessions are now available to you."},
+  {"id": "e13", "from": "ClimbGear <shop@climbgear.example>", "subject": "Receipt: climbing shoes and chalk bag", "date": "2026-11-24", "body": "Thanks for your order: climbing shoes (size 39) and a chalk bag. Expected delivery: 27 November."},
+  {"id": "e14", "from": "Food Delivery <hello@fooddelivery.example>", "subject": "Your order is on its way", "date": "2026-12-02", "body": "Your rider is 10 minutes away."},
+  {"id": "e15", "from": "Clay Corner Studio <book@claycorner.example>", "subject": "Booked: open studio, Thursday evenings", "date": "2026-12-08", "body": "You're booked for open studio every Thursday evening in December. Wheel 4 is reserved for you."}
+ ]
+}
