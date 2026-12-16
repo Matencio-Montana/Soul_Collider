@@ -57,8 +57,10 @@ def simulate(n_people, near, rng, n_collisions=6, n_near_misses=4):
         p, q, r, *start = rng.choice(n, 7, replace=False)
         near_miss = k >= n_collisions
         meet = float(rng.uniform(3, 6))
-        # A near-miss shares only one of its two new topics.
-        targets = mix([p, q], n), mix([p, r] if near_miss else [p, q], n)
+        if near_miss:  # they share their main new topic, but each has a different second one
+            targets = mix([p, q], n, [0.8, 0.2]), mix([p, r], n, [0.8, 0.2])
+        else:
+            targets = mix([p, q], n), mix([p, q], n)
         paths[a] = converge(mix(start[:2], n), targets[0], meet)
         paths[b] = converge(mix(start[2:], n), targets[1], meet)
         planted.append({"a": a, "b": b, "weeks": round(meet, 1),

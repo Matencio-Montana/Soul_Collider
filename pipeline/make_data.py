@@ -1,4 +1,4 @@
-"""Build data/data.json. Run: uv run --locked python -m pipeline.make_data [--people 50] [--local]"""
+"""Build data/data.json. Run: uv run --locked python -m pipeline.make_data [--people 50] [--local] [--force]"""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,7 @@ from sklearn.decomposition import PCA
 
 import config
 from pipeline import people
+from pipeline.collisions import find_collisions, make_world
 from pipeline.paths import smooth, topic_positions
 
 ROOT = Path(__file__).parents[1]
@@ -88,14 +89,21 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--people", type=int, default=50)
     args.add_argument("--local", action="store_true", help="embed on this computer, not Modal")
+    args.add_argument("--force", action="store_true", help="overwrite intros written by Claude")
     args = args.parse_args()
     DATA.mkdir(exist_ok=True)
+    out = DATA / "data.json"
+    if out.exists() and not args.force:
+        if any(c["reason"] for c in json.loads(out.read_text(encoding="utf-8"))["collisions"]):
+            raise SystemExit("data.json holds intros written by Claude. Use --force to erase them.")
     bank = read_bank()
-    data, planted = build(args.people, bank, bank_vectors(bank, args.local))
+    vecs = bank_vectors(bank, args.local)
+    data, planted = build(args.people, bank, vecs)
+    data["collisions"] = find_collisions(make_world(data, vecs))  # pipeline.agent adds the reasons
     for name, content in [("data.json", data), ("planted.json", planted)]:
         (DATA / name).write_text(json.dumps(content, indent=1), encoding="utf-8", newline="\n")
     print(f"{len(data['people'])} people, {len(bank)} bank posts, {len(data['posts'])} posts, "
-          f"{len(data['traj'])} path points -> data/data.json")
+          f"{len(data['traj'])} path points, {len(data['collisions'])} collisions -> data/data.json")
 
 
 if __name__ == "__main__":
