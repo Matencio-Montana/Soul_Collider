@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fake_data import closest_approach  # noqa: E402
 from animation import build_figure  # noqa: E402
 from load import FAKE_PATH, REQUIRED_KEYS, broken_references, load  # noqa: E402
-from page import build_page  # noqa: E402
+from page import build_page, page_data  # noqa: E402
 
 
 def test_closest_approach_head_on():
@@ -68,8 +68,9 @@ def test_page_with_and_without_what_if():
     data.branches = []
     for c in data.collisions:
         c["reason"] = ""
-    assert "What if: " not in build_page(data, build_figure(data))
+    assert page_data(data)["whatIf"] is None
     add_what_if(data)
-    html = build_page(data, build_figure(data))
-    assert '<option value="c99">What if: ' in html
-    assert "got into robotics instead of chess?" in html
+    what_if = page_data(data)["whatIf"]
+    assert (what_if["trait"], what_if["instead"]) == ("robotics", "chess")
+    assert all(p["id"] != "c99" for p in page_data(data)["pairs"])  # a near miss is not a detected pair
+    assert "__DATA__" not in build_page(data)
