@@ -5,6 +5,7 @@ Writes viz/out/match.html. No server: every Claude and Modal result was saved be
 """
 import argparse
 import json
+import sys
 import time
 from datetime import date
 from html import escape
@@ -18,8 +19,47 @@ from load import ROOT, default_path, load
 
 CATALYST = ROOT / "data" / "catalyst.json"
 RUNS_DIR = ROOT / "data" / "catalyst"
+ONBOARD, INBOX = ROOT / "data" / "onboard.json", ROOT / "data" / "sample_inbox.json"
 OUT = Path(__file__).with_name("out") / "match.html"
 PAST_WEEKS = 8
+HALF_YEAR_WEEKS = 26
+HORIZON_WEEKS = 8
+
+
+def profile_point(spots, before, lately):
+    """Position today (lately weighted 2:1 against before) and weekly velocity of a new profile, in 50-d."""
+    old, new = np.mean([spots[t] for t in before], 0), np.mean([spots[t] for t in lately], 0)
+    return (2 * new + old) / 3, (new - old) / HALF_YEAR_WEEKS
+
+
+def closest_to_everyone(x, v, xs, vs):
+    """Same rule as pipeline.collisions: t* = -(r.v)/|v|^2, d* = |r + v t*|. Returns t*, d*, d_now, matches."""
+    r, dv = xs - x, vs - v
+    speed2 = (dv * dv).sum(1)
+    t_star = np.divide(-(r * dv).sum(1), speed2, out=np.zeros(len(xs)), where=speed2 > 1e-12)
+    d_now = np.linalg.norm(r, axis=1)
+    d_star = np.linalg.norm(r + dv * t_star[:, None], axis=1)
+    meets = (t_star >= 1) & (t_star <= HORIZON_WEEKS) & (d_star < 0.5 * d_now)
+    return t_star, d_star, d_now, meets
+
+
+def profile_world(data):
+    """Topic positions, everyone's x and v, and the 50-d -> 3D map, from the detector's own maths."""
+    if data.path.resolve() != (ROOT / "data" / "data.json").resolve():
+        return None
+    sys.path.insert(0, str(ROOT))
+    from pipeline import branch
+    from pipeline.collisions import DATA, load_world
+    world = load_world()
+    vecs = np.load(DATA / "bank_vecs.npy")
+    _, _, spots3 = branch.projection(world, vecs)
+    ones = np.ones((len(world.spots), 1))
+    to3d = np.linalg.lstsq(np.hstack([world.spots, ones]), spots3, rcond=None)[0]
+    first = {}
+    for n, b in enumerate(world.data["bank"]):
+        first.setdefault(b["topic"], n)
+    return dict(ids=world.ids, x=world.x.round(5).tolist(), v=world.v.round(6).tolist(), to3d=to3d.tolist(),
+                spots={t: world.spots[n].round(5).tolist() for t, n in sorted(first.items())})
 
 CSS = """
 body { margin: 0; background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; }
@@ -56,6 +96,8 @@ body { margin: 0; background: #0d1117; color: #e6edf3; font-family: system-ui, s
 .bar select { flex: 1; min-width: 0; padding: 8px; background: #2a3942; color: #e6edf3; border: 0; border-radius: 8px; }
 button { padding: 10px 14px; font-size: 15px; border: 0; border-radius: 20px; cursor: pointer;
          background: #00a884; color: #0b141a; font-weight: 700; }
+.form label { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.form input[type=text] { width: 90%; padding: 6px; background: #2a3942; color: #e6edf3; border: 0; border-radius: 6px; }
 .note { color: #8696a0; font-size: 11px; padding: 0 14px 8px; }
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 """
@@ -108,7 +150,7 @@ function setTab(name) {
   el('findbar').style.display = name === 'find' ? 'flex' : 'none';
   el('meter').style.display = name === 'find' ? 'block' : 'none';
   clearScene();
-  if (name === 'all') showAll(); else showFindIntro();
+  if (name === 'all') showAll(); else if (name === 'find') showFindIntro(); else showProfileForm();
 }
 
 function showAll() {
@@ -236,6 +278,88 @@ function play() {
   at(1100, () => say('first', plan.first_message));
 }
 
+const P = PAGE.profile;
+const to3 = x => [0, 1, 2].map(k => x.reduce((s, xi, i) => s + xi * P.to3d[i][k], 0) + P.to3d[x.length][k]);
+const mean = list => list[0].map((_, k) => list.reduce((s, p) => s + p[k], 0) / list.length);
+
+function profilePoint(before, lately) {
+  const old = mean(before.map(t => P.spots[t])), now = mean(lately.map(t => P.spots[t]));
+  return {x: now.map((n, k) => (2 * n + old[k]) / 3), v: now.map((n, k) => (n - old[k]) / 26)};
+}
+
+function closestToEveryone(x, v) {
+  return P.x.map((xs, n) => {
+    const r = xs.map((a, k) => a - x[k]), dv = P.v[n].map((a, k) => a - v[k]);
+    const speed2 = dv.reduce((s, a) => s + a * a, 0);
+    const t = speed2 > 1e-12 ? -r.reduce((s, a, k) => s + a * dv[k], 0) / speed2 : 0;
+    const dNow = Math.hypot(...r), d = Math.hypot(...r.map((a, k) => a + dv[k] * t));
+    return {n, t, d, dNow, meets: t >= 1 && t <= 8 && d < 0.5 * dNow};
+  });
+}
+
+function boxes(group, max) {
+  return Object.keys(P.spots).map(t => '<label><input type="checkbox" name="' + group + '" value="' + t + '"> ' + t + '</label>').join('');
+}
+
+function showProfileForm() {
+  if (!P) { say('agent', 'Profiles need the real data.json (the fake one has no embeddings).'); return; }
+  const form = say('agent form', '<b>Create my profile</b>\\nName <input type="text" id="pname" value="You">\\n' +
+    '<b>What were you into six months ago?</b> (2 to 3)\\n' + boxes('before') +
+    '\\n<b>What are you getting into lately?</b> (1 to 2)\\n' + boxes('lately') +
+    '\\n<button id="place">Place me</button>' + (P.gmail ? ' <button id="gmail">Connect Gmail (simulated)</button>' : ''));
+  form.style.maxWidth = '100%';
+  el('place').addEventListener('click', placeMe);
+  if (P.gmail) el('gmail').addEventListener('click', replayGmail);
+}
+
+function picked(group) { return [...document.querySelectorAll('input[name=' + group + ']:checked')].map(i => i.value); }
+
+function replayGmail() {
+  const g = P.gmail;
+  say('agent', 'Reading a <b>simulated inbox</b> (no real account). Emails Claude opened:');
+  g.opened.forEach((s, n) => timers.push(setTimeout(() => say('test', '✉ ' + s), 400 * (n + 1))));
+  timers.push(setTimeout(() => {
+    el('pname').value = g.name;
+    document.querySelectorAll('input[type=checkbox]').forEach(i =>
+      i.checked = (i.name === 'before' ? g.before : g.lately).includes(i.value));
+    if (g.explanation) say('agent', g.explanation);
+    placeMe();
+  }, 400 * (g.opened.length + 2)));
+}
+
+function placeMe() {
+  const before = picked('before'), lately = picked('lately');
+  if (before.length < 2 || before.length > 3 || lately.length < 1 || lately.length > 2) {
+    say('agent', 'Pick 2 to 3 topics from six months ago and 1 to 2 from lately.'); return;
+  }
+  const name = el('pname').value.replace(/[<>&"]/g, '');
+  const {x, v} = profilePoint(before, lately);
+  const path = [...Array(9).keys()].map(w => to3(x.map((a, k) => a + v[k] * w)));
+  const all = closestToEveryone(x, v).filter(m => m.meets).sort((a, b) => a.d - b.d);
+  const traces = [line(path, '#ffffff', 5, 'dash', name + ', next 8 weeks'), dot(path[0], '#ffffff', 9, name)];
+  const focus = path.slice();
+  all.slice(0, 3).forEach(m => {
+    const other = [...Array(9).keys()].map(w => to3(P.x[m.n].map((a, k) => a + P.v[m.n][k] * w)));
+    traces.push(line(other, GREEN, 4, 'dash', P.names[m.n]));
+    focus.push(...other);
+  });
+  Plotly.addTraces(plot, traces);
+  const lo = [0, 1, 2].map(k => Math.min(...focus.map(p => p[k]))), hi = [0, 1, 2].map(k => Math.max(...focus.map(p => p[k])));
+  const half = 0.7 * Math.max(...hi.map((h, k) => h - lo[k]), 0.02);
+  const zoom = {};
+  'xyz'.split('').forEach((a, k) => zoom['scene.' + a + 'axis.range'] = [(lo[k] + hi[k]) / 2 - half, (lo[k] + hi[k]) / 2 + half]);
+  Plotly.relayout(plot, zoom);
+  if (all.length) {
+    const best = all[0], day = new Date(Date.parse(P.now) + Math.round(best.t * 7) * 86400000);
+    const when = day.toLocaleDateString('en-GB', {day: '2-digit', month: 'long'});
+    say('agent plan', 'You already match with <b>' + P.names[best.n] + '</b>: meet before <b>' + when + '</b>.' +
+        (all.length > 1 ? '\\nAlso close: ' + all.slice(1, 3).map(m => P.names[m.n]).join(', ') + '.' : ''));
+  } else {
+    const end = say('agent', 'No match yet. <span class="link">Pick your crush.</span>');
+    end.querySelector('.link').addEventListener('click', () => setTab('find'));
+  }
+}
+
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
 el('me').innerHTML = PAGE.order.map(id =>
   '<option value="' + id + '">' + (PAGE.saved_me.includes(id) ? '✓ ' : '') + PAGE.names[id] + '</option>').join('');
@@ -285,6 +409,20 @@ def clean_run(run, past):
                 start_d_star=start, zoom=cube(focus))
 
 
+def onboard_replay(topics):
+    """The saved 'Connect Gmail (simulated)' run, if Agent 1 wrote one."""
+    try:
+        run = json.loads(ONBOARD.read_text(encoding="utf-8"))
+        subjects = {e["id"]: e["subject"] for e in json.loads(INBOX.read_text(encoding="utf-8"))["emails"]}
+    except (OSError, ValueError, KeyError):
+        return None
+    if not set(run["before"] + run["lately"]) <= topics:
+        return None
+    return dict(name=escape(run["name"]), before=run["before"], lately=run["lately"],
+                opened=[escape(subjects.get(i, i)) for i in run["opened"]],
+                explanation=escape(run.get("explanation", "")))
+
+
 def page_data(data, runs):
     ids, weeks, now_index, path = positions(data)
     row = {pid: n for n, pid in enumerate(ids)}
@@ -307,7 +445,12 @@ def page_data(data, runs):
     saved = [k.split("|") for k in runs if all(pid in row for pid in k.split("|"))]
     saved_me = [me for me, _ in saved]
     order = saved_me + sorted((pid for pid in ids if pid not in saved_me), key=lambda pid: names[pid])
-    return dict(names=names, order=order, saved_me=saved_me, past=past, matches=matches,
+    profile = profile_world(data)
+    if profile:
+        profile["names"] = [escape(data.people[pid]["name"]) for pid in profile["ids"]]
+        profile["now"] = data.now.isoformat()
+        profile["gmail"] = onboard_replay(set(profile["spots"]))
+    return dict(names=names, order=order, saved_me=saved_me, past=past, matches=matches, profile=profile,
                 allZoom=cube(all_points) if all_points else {},
                 runs={f"{me}|{crush}": clean_run(runs[f"{me}|{crush}"], past) for me, crush in saved})
 
@@ -341,7 +484,8 @@ def build_page(data, runs):
 </div>
 <div class="phone">
   <div class="top">Soul Collider<small>chat with your matchmaker agent</small></div>
-  <div class="tabs"><div class="tab" data-tab="all">All matches</div><div class="tab" data-tab="find">Find my match</div></div>
+  <div class="tabs"><div class="tab" data-tab="all">All matches</div><div class="tab" data-tab="find">Find my match</div>
+    <div class="tab" data-tab="profile">Create my profile</div></div>
   <div class="chat" id="chat"></div>
   <div class="note">Simulated people. Replay of real agent runs (Claude + Modal), saved before the demo.</div>
   <div class="bar" id="findbar"><select id="me" title="Me"></select><select id="crush" title="My crush"></select>
