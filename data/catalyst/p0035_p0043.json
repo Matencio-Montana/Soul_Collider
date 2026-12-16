@@ -1,0 +1,733 @@
+{
+ "me": "p0035",
+ "crush": "p0043",
+ "t0": "2026-12-16",
+ "base_traj": [
+  {
+   "t": "2026-12-16",
+   "xyz": [
+    0.0379,
+    0.0198,
+    -0.0819
+   ]
+  },
+  {
+   "t": "2026-12-23",
+   "xyz": [
+    0.0433,
+    0.0089,
+    -0.086
+   ]
+  },
+  {
+   "t": "2026-12-30",
+   "xyz": [
+    0.0486,
+    -0.002,
+    -0.0901
+   ]
+  },
+  {
+   "t": "2027-01-06",
+   "xyz": [
+    0.054,
+    -0.0129,
+    -0.0942
+   ]
+  },
+  {
+   "t": "2027-01-13",
+   "xyz": [
+    0.0593,
+    -0.0238,
+    -0.0983
+   ]
+  },
+  {
+   "t": "2027-01-20",
+   "xyz": [
+    0.0646,
+    -0.0347,
+    -0.1025
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "xyz": [
+    0.07,
+    -0.0457,
+    -0.1066
+   ]
+  },
+  {
+   "t": "2027-02-03",
+   "xyz": [
+    0.0753,
+    -0.0566,
+    -0.1107
+   ]
+  },
+  {
+   "t": "2027-02-10",
+   "xyz": [
+    0.0806,
+    -0.0675,
+    -0.1148
+   ]
+  }
+ ],
+ "crush_traj": [
+  {
+   "t": "2026-12-16",
+   "xyz": [
+    0.079,
+    -0.0188,
+    -0.0953
+   ]
+  },
+  {
+   "t": "2026-12-23",
+   "xyz": [
+    0.0824,
+    -0.023,
+    -0.0971
+   ]
+  },
+  {
+   "t": "2026-12-30",
+   "xyz": [
+    0.0858,
+    -0.0271,
+    -0.0989
+   ]
+  },
+  {
+   "t": "2027-01-06",
+   "xyz": [
+    0.0892,
+    -0.0312,
+    -0.1006
+   ]
+  },
+  {
+   "t": "2027-01-13",
+   "xyz": [
+    0.0926,
+    -0.0353,
+    -0.1024
+   ]
+  },
+  {
+   "t": "2027-01-20",
+   "xyz": [
+    0.096,
+    -0.0394,
+    -0.1041
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "xyz": [
+    0.0994,
+    -0.0436,
+    -0.1059
+   ]
+  },
+  {
+   "t": "2027-02-03",
+   "xyz": [
+    0.1028,
+    -0.0477,
+    -0.1077
+   ]
+  },
+  {
+   "t": "2027-02-10",
+   "xyz": [
+    0.1061,
+    -0.0518,
+    -0.1094
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "thought": "I'll test shifting from cooking or philosophy toward Jonas's painting, astronomy, and languages, since you already share photography.",
+   "guesses": [
+    "g1",
+    "g2",
+    "g3"
+   ]
+  },
+  {
+   "round": 2,
+   "thought": "Astronomy got closest, so next I'll test giving up bigger topics (psychology, philosophy) in favour of astronomy and painting, to move more attention.",
+   "guesses": [
+    "g4",
+    "g5",
+    "g6"
+   ]
+  }
+ ],
+ "guesses": [
+  {
+   "id": "g1",
+   "give_up": "cooking",
+   "toward": "astronomy",
+   "posts": [
+    "Tried my first long exposure of the night sky and caught the Milky Way.",
+    "Waited two hours for clouds to clear just to see Jupiter's moons through a telescope.",
+    "Learning the constellations one by one on cold winter nights."
+   ],
+   "posts_read_as": [
+    "astronomy",
+    "astronomy",
+    "astronomy"
+   ],
+   "shift": 0.03,
+   "meets": false,
+   "t_star": "2027-01-06",
+   "weeks": 2.9,
+   "d_star": 0.0949,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.0429,
+      -0.0001,
+      -0.0902
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.0478,
+      -0.02,
+      -0.0986
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.0528,
+      -0.0399,
+      -0.107
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.0577,
+      -0.0598,
+      -0.1154
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.0627,
+      -0.0797,
+      -0.1237
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.0676,
+      -0.0995,
+      -0.1321
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      0.0725,
+      -0.1194,
+      -0.1405
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      0.0775,
+      -0.1393,
+      -0.1489
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "give_up": "philosophy",
+   "toward": "painting",
+   "posts": [
+    "Started a watercolour sketchbook and painted the morning fog.",
+    "Mixing paint to get the exact colour of a winter sky is harder than I thought.",
+    "Painted my first canvas from one of my own photos."
+   ],
+   "posts_read_as": [
+    "painting",
+    "painting",
+    "painting"
+   ],
+   "shift": 0.03,
+   "meets": false,
+   "t_star": "2027-01-05",
+   "weeks": 2.9,
+   "d_star": 0.1007,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.0488,
+      0.0122,
+      -0.0825
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.0597,
+      0.0045,
+      -0.0832
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.0705,
+      -0.0032,
+      -0.0839
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.0814,
+      -0.0108,
+      -0.0846
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.0923,
+      -0.0185,
+      -0.0853
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.1031,
+      -0.0262,
+      -0.086
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      0.114,
+      -0.0338,
+      -0.0866
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      0.1249,
+      -0.0415,
+      -0.0873
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "give_up": "cooking",
+   "toward": "languages",
+   "posts": [
+    "Started learning Czech with flashcards every morning.",
+    "Found a word in another language that has no translation in English and I love it.",
+    "Practising verb conjugations with a language exchange partner this week."
+   ],
+   "posts_read_as": [
+    "teaching",
+    "languages",
+    "languages"
+   ],
+   "shift": 0.02,
+   "meets": false,
+   "t_star": "2027-01-03",
+   "weeks": 2.6,
+   "d_star": 0.1179,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.0382,
+      0.0048,
+      -0.089
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.0384,
+      -0.0103,
+      -0.0962
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.0387,
+      -0.0254,
+      -0.1034
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.0389,
+      -0.0405,
+      -0.1106
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.0391,
+      -0.0555,
+      -0.1178
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.0394,
+      -0.0706,
+      -0.125
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      0.0396,
+      -0.0857,
+      -0.1322
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      0.0399,
+      -0.1007,
+      -0.1394
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "give_up": "psychology",
+   "toward": "astronomy",
+   "posts": [
+    "Bought a secondhand telescope and saw Saturn's rings tonight.",
+    "Planning a night sky walk away from the city lights to see the Geminids.",
+    "Waiting for clouds to move is teaching me patience with the stars."
+   ],
+   "posts_read_as": [
+    "astronomy",
+    "astronomy",
+    "astronomy"
+   ],
+   "shift": 0.04,
+   "meets": false,
+   "t_star": "2027-01-04",
+   "weeks": 2.7,
+   "d_star": 0.0797,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.059,
+      0.0002,
+      -0.088
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.08,
+      -0.0194,
+      -0.0942
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.101,
+      -0.0391,
+      -0.1004
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.1221,
+      -0.0587,
+      -0.1065
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.1431,
+      -0.0783,
+      -0.1127
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.1641,
+      -0.0979,
+      -0.1189
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      0.1851,
+      -0.1176,
+      -0.125
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      0.2062,
+      -0.1372,
+      -0.1312
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "give_up": "philosophy",
+   "toward": "astronomy",
+   "posts": [
+    "Spent the night photographing star trails from the hill above town.",
+    "Found the Orion Nebula with binoculars and could not stop looking.",
+    "Tracking the moon's phases every night this month."
+   ],
+   "posts_read_as": [
+    "astronomy",
+    "astronomy",
+    "astronomy"
+   ],
+   "shift": 0.03,
+   "meets": true,
+   "t_star": "2027-01-18",
+   "weeks": 4.7,
+   "d_star": 0.0291,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.0502,
+      0.0067,
+      -0.0864
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.0625,
+      -0.0064,
+      -0.0909
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.0747,
+      -0.0195,
+      -0.0955
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.087,
+      -0.0326,
+      -0.1
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.0993,
+      -0.0457,
+      -0.1045
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.1115,
+      -0.0588,
+      -0.1091
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "give_up": "psychology",
+   "toward": "painting",
+   "posts": [
+    "Painting light instead of objects in my new oil study.",
+    "Spent Sunday painting the fog over the river in watercolour.",
+    "My brushes and canvas are taking over the kitchen table."
+   ],
+   "posts_read_as": [
+    "painting",
+    "painting",
+    "painting"
+   ],
+   "shift": 0.04,
+   "meets": false,
+   "t_star": "2026-12-30",
+   "weeks": 2.0,
+   "d_star": 0.1073,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      0.0379,
+      0.0198,
+      -0.0819
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      0.0571,
+      0.0074,
+      -0.0829
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      0.0763,
+      -0.0049,
+      -0.0839
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      0.0954,
+      -0.0173,
+      -0.0849
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      0.1146,
+      -0.0297,
+      -0.086
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      0.1337,
+      -0.0421,
+      -0.087
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      0.1529,
+      -0.0545,
+      -0.088
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      0.1721,
+      -0.0668,
+      -0.0891
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      0.1912,
+      -0.0792,
+      -0.0901
+     ]
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "guess": "g5",
+  "steps": [
+   "By 2026-12-20: Swap your philosophy reading time for astronomy. Get a star map app and binoculars, find the Orion Nebula and post about it.",
+   "By 2026-12-31: Do your first night of star-trail photos away from city lights with your one lens. Post the result and say what you learned waiting for the clouds.",
+   "By 2027-01-12: Track the moon's phases every night and post a short series. Then join Jonas's next night photography walk, or reply to his post about it, before 2027-01-18."
+  ],
+  "first_message": "Hi Jonas, I saw your night photography walk post. I'm one month into a one-lens challenge and just started shooting star trails. I know you develop your film in the bathroom, so I have to ask: do you push your film for night shots, or just wait out the clouds like the rest of us?"
+ },
+ "final_words": "I found a way: if you spend some of your philosophy time on astronomy instead, the model says you and Jonas Novak will meet around **18 January 2027**.\n\n**Why this works:** You both already post about photography. Jonas also posts about astronomy, painting and languages. I tested 6 changes, and swapping philosophy for astronomy was the only one that met the target. Its closeness score was 0.029, well under the 0.05 goal (smaller means closer). It also has you moving about 3% of your attention a week. Giving up psychology or cooking for astronomy got close but didn't meet, and painting and languages didn't come close enough.\n\n**Your plan:**\n1. **By 20 December:** Spend your philosophy reading time on astronomy. Get a star map app and binoculars, find the Orion Nebula and post about it.\n2. **By 31 December:** Take star-trail photos one night away from city lights, using your one lens. Post the result and say what waiting for the clouds taught you.\n3. **By 12 January:** Track the moon's phases every night and post a short series. Then join Jonas's next night photography walk, or reply to his post about it, before 18 January.\n\n**First message to send:**\n> \"Hi Jonas, I saw your night photography walk post. I'm one month into a one-lens challenge and just started shooting star trails. I know you develop your film in the bathroom, so I have to ask: do you push your film for night shots, or just wait out the clouds like the rest of us?\"\n\nThe date and score come from a model of your interests and posts, so they're an estimate, not a promise. Each step only works if the posts are true, so you need to actually try astronomy."
+}
