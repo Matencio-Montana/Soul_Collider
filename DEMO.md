@@ -14,7 +14,7 @@ In part 1, use **Right arrow**, **Next**, or a step name at the top right. We sk
 | 0:10 to 0:28 (18s) | **Paths** | Nothing. It plays for about 12 seconds | "This is Goran, and this is Sami. The space between their names is the distance between their interests. Six months ago, they shared none. Now both are moving towards theatre and singing." |
 | 0:28 to 0:44 (16s) | **Meet** | Press **Right arrow** | "The maths finds who and when. Claude explains why. It must read their posts before it can write the intro. Sending is simulated." |
 | 0:44 to 1:00 (16s) | **Proof** | Click **Proof** at the top right. At the end, click **Try it yourself** | "In simulated data, we found 114 of 120 hidden pairs, with no false pairs. A Modal GPU embedded the posts. Now, what does a user see?" |
-| 1:00 to 1:10 (10s) | **All matches** | Nothing. If the chat is hidden, press **F11** | "Here are all the people who are about to meet, and why." |
+| 1:00 to 1:10 (10s) | **All matches** | Nothing | "Here are all the people who are about to meet, and why." |
 | 1:10 to 1:25 (15s) | **Create my profile** | Click the tab, then **Connect Gmail (simulated)**. It takes about 4 seconds | "This is Maya. Claude reads a simulated inbox and works out what Maya is into. The dot appears, but there is no match yet." |
 | 1:25 to 2:00 (35s) | **Find my match** | Click the tab, keep **Zeke** and **Ben**, then click **Find my match**. It plays for about 20 seconds | "So what if you already like someone? Zeke likes Ben, but their paths don't meet. Claude suggests changes, and Modal tests them in parallel. Most fail. Then one works: less hiking, more woodworking, and they meet around January 12th. Claude writes a plan and a first message. This is a replay of a real run. Soul Collider: meet before your paths split." |
 
@@ -38,7 +38,6 @@ In part 1, use **Right arrow**, **Next**, or a step name at the top right. We sk
 | Claude's intro is missing | You have old data. Run `git pull`, then build both pages again |
 | Claude or the internet is down | Nothing to do. The intros are saved and the page works offline |
 | The page does not work | Use the backup view: `uv run --locked python -m pipeline.preview` |
-| The chat is hidden on the second page | Press **F11** once or twice. Changing the window size brings it back. F5 does not help |
 | "No saved run for this pair" | Choose **Zeke** and **Ben**, or **Priya** and **Jonas**. Only names with ✓ have a saved run |
 | The second page does not work | Skip it, and show **What if** on the first page |
 | You pass 2 minutes | Skip Create my profile |

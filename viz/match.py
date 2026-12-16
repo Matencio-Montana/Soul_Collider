@@ -104,6 +104,7 @@ button { padding: 10px 14px; font-size: 15px; border: 0; border-radius: 20px; cu
 
 SCRIPT = """
 const plot = document.querySelector('.plotly-graph-div');
+addEventListener('load', () => Plotly.Plots.resize(plot));  // Plotly measures too early and covers the chat
 const chat = document.getElementById('chat');
 const el = id => document.getElementById(id);
 const BASE_TRACES = plot.data.length;
