@@ -27,8 +27,10 @@ If you need to change it, tell the other person first.
     "reason": "..."
   }],
   "branches": [{
-    "collision": "c01", "person": "p0001", "trait": "robotics", "t0": "2026-12-16",
-    "traj": [{"t": "2026-12-23", "xyz": [0.1, 0.2, 0.3]}],
+    "collision": "c07", "person": "p0001", "trait": "robotics", "instead_of": "chess", "t0": "2026-12-16",
+    "traj": [{"t": "2026-12-16", "xyz": [0.1, 0.2, 0.3]}],
+    "partner_traj": [{"t": "2026-12-16", "xyz": [0.4, 0.2, 0.3]}],
+    "base_traj": [{"t": "2026-12-16", "xyz": [0.1, 0.2, 0.3]}],
     "t_star": "2027-01-05", "d_star": 0.05
   }]
 }
@@ -46,7 +48,16 @@ The values above are examples.
 | `posts` | Who posted which bank post, and when |
 | `traj` | Past position of each person, one point per week, for display |
 | `collisions` | Top pairs found by the detector, best first |
-| `branches` | "What if" futures: one person gets a new trait from `t0` |
+| `branches` | "What if" futures: from `t0`, one person moves some attention from the topic `instead_of` to the topic `trait` |
+
+Extra fields for the "what if", written by `python -m pipeline.branch` (run it after the agent):
+
+| Field | Meaning |
+|---|---|
+| `collisions[].kind` | `"near_miss"` for a pair that will **not** meet unless something changes. Its `reason` is empty. Detected pairs have no `kind` |
+| `branches[].traj` | Weekly predicted path of `person` **with** the change, starting at `t0` |
+| `branches[].base_traj` | Same dates, `person` **without** the change |
+| `branches[].partner_traj` | Same dates, the other person, unchanged |
 
 ## Rules
 

@@ -28,5 +28,5 @@ package = false
 required-version = "==0.13.16"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "viz"]
 pythonpath = ["."]

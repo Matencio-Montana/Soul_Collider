@@ -36,6 +36,8 @@ def page_data(world, vecs):
     bank = {b["id"]: b for b in world.data["bank"]}
     pairs = []
     for c in world.data["collisions"]:
+        if c.get("kind") == "near_miss":  # only a "what if", not a detected pair
+            continue
         a, b = world.ids.index(c["a"]), world.ids.index(c["b"])
         pairs.append({
             "a": a, "b": b, "na": world.names[c["a"]], "nb": world.names[c["b"]],

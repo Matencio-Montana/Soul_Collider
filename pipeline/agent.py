@@ -32,7 +32,8 @@ If send_intro returns an error, fix the problem and call it again. Finish with o
 Rules for the reason in send_intro:
 - Exactly 2 sentences, addressed to both people ("You've both been...").
 - Say what they share, why now is the moment, and the meet-before date in plain words \
-("before mid-January").
+("before January 21st").
+- Use names, or "they" for one person. Never guess "he" or "she" from a name.
 - Warm and specific. Use only their posts, profiles and dates. Never invent a fact, and never \
 credit one person with something only the other posted.
 - No maths, scores or words like "trajectory", "collision" or "vector".
@@ -178,10 +179,13 @@ def run(client, maker):
 
 
 def save(collisions, path=DATA_FILE):
-    """Replace only the `collisions` block. The file is swapped in one step, never half written."""
+    """Replace the `collisions` block. The file is swapped in one step, never half written.
+
+    A "what if" branch points at a collision id, so it goes too. Run pipeline.branch to add it again.
+    """
     path = Path(path)
     data = json.loads(path.read_text(encoding="utf-8"))
-    data["collisions"] = collisions
+    data["collisions"], data["branches"] = collisions, []
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
     os.replace(temp, path)

@@ -35,7 +35,7 @@ Run everything with `uv run --locked python <file>`.
 | Packages and environment | uv | 0.13.16 |
 | Agent, topic bank, "why now" text | Claude API, `anthropic` SDK | 2.21.0 |
 | Claude model | `claude-opus-5-5` | set in `config.py` |
-| Cloud GPU, parallel branches | Modal | 1.7.0 |
+| Cloud GPU for embeddings | Modal | 1.7.0 |
 | Embeddings | `paraphrase-multilingual-MiniLM-L12-v2` (384 numbers per post) | commit set in `config.py` |
 | Embedding libraries | sentence-transformers / transformers / PyTorch | 6.3.0 / 5.27.1 / 2.15.0 |
 | Maths, smoothing, splines | NumPy / SciPy | 2.5.5 / 1.18.1 |
@@ -45,14 +45,14 @@ Run everything with `uv run --locked python <file>`.
 
 - **Agent loop:** the `anthropic` SDK's tool runner, with our own Python functions as tools. No agent framework.
 - **Storage:** plain files in `data/`, in the format described in [SCHEMA.md](SCHEMA.md). No database.
-- **Visual:** Plotly comes from PIPELINE.md. `viz/animation.py` is only a look test, so the final visual is still open. If B needs another library, add it as described below.
+- **Visual:** one offline Plotly page. `viz/page.py` reads `data/data.json` and writes `viz/out/demo.html`.
 
 ## Where things run
 
 | Where | What |
 |---|---|
-| Laptop | Data generation, smoothing, collision detection, Claude calls, visual |
-| Modal | Embeddings (T4 GPU) and counterfactual branches |
+| Laptop | Data generation, smoothing, collision detection, the "what if" search, Claude calls, visual |
+| Modal | Embeddings only (T4 GPU) |
 
 PyTorch is large, so it is not installed by default. To compute embeddings on a laptop if Modal is down:
 ```bash

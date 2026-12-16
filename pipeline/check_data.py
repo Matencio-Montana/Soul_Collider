@@ -16,6 +16,7 @@ SHOWN = 3  # messages printed per kind of problem
 
 # Fields of each block. Extra fields are allowed.
 TEXT, DAY, NUMBER = "text", "YYYY-MM-DD date", "finite number"
+LINES = ("traj", "partner_traj", "base_traj")  # of a branch; only traj is required
 XYZ, LIST, DICT = "list of 3 finite numbers", "list", "object"
 FIELDS = {
     "people": {"id": TEXT, "name": TEXT, "profile": TEXT},
@@ -96,9 +97,11 @@ def check_shape(data, p):
             p.add("empty block", block)
         for i, row in enumerate(rows):
             p.fields(f"{block}[{i}]", row, spec)
-            if block == "branches" and isinstance(row, dict) and isinstance(row.get("traj"), list):
-                for j, point in enumerate(row["traj"]):
-                    p.fields(f"branches[{i}].traj[{j}]", point, {"t": DAY, "xyz": XYZ})
+            if block == "branches" and isinstance(row, dict):
+                p.fields(f"branches[{i}]", row, {k: LIST for k in LINES[1:] if k in row})
+                for name in LINES:
+                    for j, point in enumerate(row[name] if isinstance(row.get(name), list) else []):
+                        p.fields(f"branches[{i}].{name}[{j}]", point, {"t": DAY, "xyz": XYZ})
             if block == "collisions" and isinstance(row, dict) and isinstance(row.get("evidence"), dict):
                 check_evidence(i, row["evidence"], p)
 
@@ -187,6 +190,9 @@ def check_content(data, p):
             p.add("branch without traj", f"branches[{i}]")
         elif not weekly(line) or line[0] < b["t0"]:
             p.add("branch traj is not weekly from t0", f"branches[{i}]")
+        for name in LINES[1:]:
+            if name in b and [point["t"] for point in b[name]] != line:
+                p.add(f"{name} does not have the same dates as traj", f"branches[{i}]")
 
 
 def check(data, vecs=None):

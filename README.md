@@ -12,10 +12,14 @@ Install [uv](https://docs.astral.sh/uv/) 0.13.16 (one command, in [STACK.md](STA
 
 ```bash
 uv sync --locked
-uv run --locked python -m pipeline.preview
+uv run --locked python viz/page.py
 ```
 
-A 3D view opens in your browser. Each dot is a person. Click a pair to watch them move towards each other and meet. No account or key is needed.
+Then open `viz/out/demo.html` in a browser and click **Play**. Each dot is a person. The coloured pairs move towards each other and meet. Choose a pair in the list on the right to read Claude's intro and the posts behind it.
+
+No account, key or internet connection is needed to view the page.
+
+**Backup view:** `uv run --locked python -m pipeline.preview` builds a simpler 3D view and opens it in your browser.
 
 ## How it works
 
@@ -25,6 +29,8 @@ A 3D view opens in your browser. Each dot is a person. Click a pair to watch the
 4. **Claude finds the reason.** The agent scans the pairs, picks the best ones, reads both people's posts, and writes a two-sentence intro with a "meet before" date.
 
 The maths finds who and when. Claude explains why.
+
+**What if?** Some pairs only just miss each other. `pipeline.branch` looks for one small change, a different side interest for one person, that turns a near-miss into a meeting. This is calculated, not written by Claude.
 
 ## The agent
 
@@ -41,8 +47,10 @@ Claude decides what to do next using three tools:
 To run it, sign in to Claude as described in [STACK.md](STACK.md), then:
 
 ```bash
-uv run --locked python -m pipeline.agent --intros 3
+uv run --locked python -m pipeline.agent --intros 6
 ```
+
+The intros saved in `data/data.json` come from a real run: `claude-opus-5-5` wrote all 6 intros in under a minute. A new run replaces them and removes the "what if", so run `pipeline.branch` again afterwards.
 
 ## How well it works
 
@@ -68,17 +76,19 @@ The embeddings, paths, collisions and predictions are all computed. The detector
 
 | Command, after `uv run --locked` | What it does |
 |---|---|
-| `python -m pipeline.make_data` | Rebuild the simulated data. Uses Modal only if the posts changed |
+| `python viz/page.py` | Build the demo page, `viz/out/demo.html` |
+| `python -m pipeline.make_data` | Rebuild the simulated data. Uses Modal only if the posts changed. Stops if Claude's intros are saved; `--force` erases them |
 | `python -m pipeline.collisions` | Print the detected pairs |
 | `python -m pipeline.agent` | Let Claude write the intros |
-| `python -m pipeline.preview` | Open the 3D view |
+| `python -m pipeline.branch` | Find one "what if": a small change that turns a near-miss into a meeting |
+| `python -m pipeline.preview` | Open the simpler backup view |
 | `python -m pipeline.check_data` | Check that `data.json` is valid |
 | `pytest` | Run the tests |
 
 ## Built with
 
 - **Claude** (`claude-opus-5-5`): the agent and its intros
-- **Modal**: embeddings on a cloud GPU
+- **Modal**: embeddings on a cloud GPU (T4)
 - **Python, NumPy, scikit-learn, Plotly**: paths, detection and the 3D view
 
-More detail: [PIPELINE.md](PIPELINE.md) (original plan), [SCHEMA.md](SCHEMA.md) (data format), [STACK.md](STACK.md) (exact versions).
+More detail: [PIPELINE.md](PIPELINE.md) (original plan, some parts were cut), [SCHEMA.md](SCHEMA.md) (data format), [STACK.md](STACK.md) (exact versions).
