@@ -1,0 +1,820 @@
+{
+ "me": "p0018",
+ "crush": "p0013",
+ "t0": "2026-12-16",
+ "base_traj": [
+  {
+   "t": "2026-12-16",
+   "xyz": [
+    -0.0394,
+    -0.0537,
+    -0.144
+   ]
+  },
+  {
+   "t": "2026-12-23",
+   "xyz": [
+    -0.0504,
+    -0.0556,
+    -0.1524
+   ]
+  },
+  {
+   "t": "2026-12-30",
+   "xyz": [
+    -0.0614,
+    -0.0576,
+    -0.1607
+   ]
+  },
+  {
+   "t": "2027-01-06",
+   "xyz": [
+    -0.0724,
+    -0.0595,
+    -0.169
+   ]
+  },
+  {
+   "t": "2027-01-13",
+   "xyz": [
+    -0.0834,
+    -0.0615,
+    -0.1774
+   ]
+  },
+  {
+   "t": "2027-01-20",
+   "xyz": [
+    -0.0944,
+    -0.0634,
+    -0.1857
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "xyz": [
+    -0.1054,
+    -0.0654,
+    -0.194
+   ]
+  },
+  {
+   "t": "2027-02-03",
+   "xyz": [
+    -0.1164,
+    -0.0673,
+    -0.2024
+   ]
+  },
+  {
+   "t": "2027-02-10",
+   "xyz": [
+    -0.1273,
+    -0.0693,
+    -0.2107
+   ]
+  }
+ ],
+ "crush_traj": [
+  {
+   "t": "2026-12-16",
+   "xyz": [
+    -0.0721,
+    -0.0383,
+    -0.1261
+   ]
+  },
+  {
+   "t": "2026-12-23",
+   "xyz": [
+    -0.0777,
+    -0.0338,
+    -0.1337
+   ]
+  },
+  {
+   "t": "2026-12-30",
+   "xyz": [
+    -0.0833,
+    -0.0294,
+    -0.1412
+   ]
+  },
+  {
+   "t": "2027-01-06",
+   "xyz": [
+    -0.0889,
+    -0.025,
+    -0.1488
+   ]
+  },
+  {
+   "t": "2027-01-13",
+   "xyz": [
+    -0.0946,
+    -0.0206,
+    -0.1563
+   ]
+  },
+  {
+   "t": "2027-01-20",
+   "xyz": [
+    -0.1002,
+    -0.0161,
+    -0.1639
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "xyz": [
+    -0.1058,
+    -0.0117,
+    -0.1715
+   ]
+  },
+  {
+   "t": "2027-02-03",
+   "xyz": [
+    -0.1115,
+    -0.0073,
+    -0.179
+   ]
+  },
+  {
+   "t": "2027-02-10",
+   "xyz": [
+    -0.1171,
+    -0.0028,
+    -0.1866
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "thought": "I'm testing small moves away from hiking or beekeeping toward Ben's theatre and cycling, since you already share creative writing and dance sits close to theatre.",
+   "guesses": [
+    "g1",
+    "g2",
+    "g3"
+   ]
+  },
+  {
+   "round": 2,
+   "thought": "Moving attention away from hiking helped most, so now I'm trying to move away from your bigger topics (dance and beekeeping) toward theatre and woodworking.",
+   "guesses": [
+    "g4",
+    "g5",
+    "g6",
+    "g7"
+   ]
+  }
+ ],
+ "guesses": [
+  {
+   "id": "g1",
+   "give_up": "hiking",
+   "toward": "theatre",
+   "posts": [
+    "Auditioned for a community theatre play tonight, hands shaking.",
+    "Rehearsing my lines on stage with the cast, blocking scene two.",
+    "Our theatre company opens the play next Friday, come see it."
+   ],
+   "posts_read_as": [
+    "theatre",
+    "theatre",
+    "theatre"
+   ],
+   "shift": 0.05,
+   "meets": false,
+   "t_star": "2026-12-30",
+   "weeks": 2.1,
+   "d_star": 0.0859,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0664,
+      -0.056,
+      -0.151
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0935,
+      -0.0583,
+      -0.158
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.1205,
+      -0.0606,
+      -0.165
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.1475,
+      -0.063,
+      -0.1719
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1745,
+      -0.0653,
+      -0.1789
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.2016,
+      -0.0676,
+      -0.1859
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.2286,
+      -0.0699,
+      -0.1929
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.2556,
+      -0.0722,
+      -0.1998
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "give_up": "beekeeping",
+   "toward": "cycling",
+   "posts": [
+    "Bought a secondhand road bike and rode it twenty kilometres.",
+    "Cycling up the big hill without stopping for the first time.",
+    "Joined a weekend group bike ride, pedalling till my legs burned."
+   ],
+   "posts_read_as": [
+    "cycling",
+    "cycling",
+    "cycling"
+   ],
+   "shift": 0.03,
+   "meets": false,
+   "t_star": "2026-12-24",
+   "weeks": 1.1,
+   "d_star": 0.1119,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0538,
+      -0.059,
+      -0.1518
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0682,
+      -0.0642,
+      -0.1595
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0825,
+      -0.0695,
+      -0.1672
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.0969,
+      -0.0748,
+      -0.1749
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1113,
+      -0.08,
+      -0.1826
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.1257,
+      -0.0853,
+      -0.1904
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.1401,
+      -0.0906,
+      -0.1981
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.1545,
+      -0.0958,
+      -0.2058
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "give_up": "hiking",
+   "toward": "cycling",
+   "posts": [
+    "Swapped my hiking boots for a bike, first long ride today.",
+    "Cycled forty kilometres along the river, legs are jelly.",
+    "Fixing a flat tyre on my bicycle before the morning ride."
+   ],
+   "posts_read_as": [
+    "cycling",
+    "cycling",
+    "cycling"
+   ],
+   "shift": 0.05,
+   "meets": false,
+   "t_star": "2026-12-31",
+   "weeks": 2.1,
+   "d_star": 0.079,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0526,
+      -0.0489,
+      -0.1487
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0659,
+      -0.0441,
+      -0.1534
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0791,
+      -0.0394,
+      -0.158
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.0923,
+      -0.0346,
+      -0.1627
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1056,
+      -0.0298,
+      -0.1673
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.1188,
+      -0.0251,
+      -0.172
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.132,
+      -0.0203,
+      -0.1767
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.1452,
+      -0.0155,
+      -0.1813
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "give_up": "dance",
+   "toward": "theatre",
+   "posts": [
+    "Auditioned for a community theatre play tonight, hands shaking.",
+    "Rehearsing my lines on stage with the cast, blocking scene two.",
+    "Opening night of our play, the curtain goes up at eight."
+   ],
+   "posts_read_as": [
+    "theatre",
+    "theatre",
+    "theatre"
+   ],
+   "shift": 0.05,
+   "meets": false,
+   "t_star": "2026-12-26",
+   "weeks": 1.4,
+   "d_star": 0.1074,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0549,
+      -0.059,
+      -0.1525
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0704,
+      -0.0643,
+      -0.161
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0859,
+      -0.0696,
+      -0.1695
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.1014,
+      -0.0749,
+      -0.178
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1169,
+      -0.0802,
+      -0.1865
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.1324,
+      -0.0854,
+      -0.195
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.1479,
+      -0.0907,
+      -0.2035
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.1634,
+      -0.096,
+      -0.212
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "give_up": "beekeeping",
+   "toward": "theatre",
+   "posts": [
+    "Joined a local theatre company as an actor this month.",
+    "Learning my lines for the play during every rehearsal break.",
+    "Our theatre cast took a bow tonight, the audience stood up."
+   ],
+   "posts_read_as": [
+    "theatre",
+    "theatre",
+    "theatre"
+   ],
+   "shift": 0.02,
+   "meets": false,
+   "t_star": "2026-12-26",
+   "weeks": 1.4,
+   "d_star": 0.1129,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0582,
+      -0.0607,
+      -0.1529
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0769,
+      -0.0677,
+      -0.1617
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0957,
+      -0.0747,
+      -0.1706
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.1145,
+      -0.0817,
+      -0.1794
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1333,
+      -0.0887,
+      -0.1883
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.152,
+      -0.0957,
+      -0.1971
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.1708,
+      -0.1027,
+      -0.206
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.1896,
+      -0.1097,
+      -0.2148
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "give_up": "dance",
+   "toward": "cycling",
+   "posts": [
+    "Swapped dance class for a bike, first long ride today.",
+    "Cycled forty kilometres along the river, legs are jelly.",
+    "Fixing a flat tyre on my bicycle before the morning ride."
+   ],
+   "posts_read_as": [
+    "cycling",
+    "cycling",
+    "cycling"
+   ],
+   "shift": 0.04,
+   "meets": false,
+   "t_star": "2026-12-25",
+   "weeks": 1.3,
+   "d_star": 0.1089,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.043,
+      -0.0526,
+      -0.1506
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0465,
+      -0.0516,
+      -0.1573
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0501,
+      -0.0505,
+      -0.1639
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.0537,
+      -0.0495,
+      -0.1705
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.0572,
+      -0.0485,
+      -0.1771
+     ]
+    },
+    {
+     "t": "2027-01-27",
+     "xyz": [
+      -0.0608,
+      -0.0474,
+      -0.1837
+     ]
+    },
+    {
+     "t": "2027-02-03",
+     "xyz": [
+      -0.0643,
+      -0.0464,
+      -0.1903
+     ]
+    },
+    {
+     "t": "2027-02-10",
+     "xyz": [
+      -0.0679,
+      -0.0453,
+      -0.1969
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "give_up": "hiking",
+   "toward": "woodworking",
+   "posts": [
+    "Built my first wooden bookshelf in the workshop, sawdust everywhere.",
+    "Learning to cut dovetail joints with a hand saw and chisel.",
+    "Sanding and oiling a walnut table I made from rough planks."
+   ],
+   "posts_read_as": [
+    "woodworking",
+    "woodworking",
+    "ceramics"
+   ],
+   "shift": 0.04,
+   "meets": true,
+   "t_star": "2027-01-12",
+   "weeks": 3.9,
+   "d_star": 0.0463,
+   "traj": [
+    {
+     "t": "2026-12-16",
+     "xyz": [
+      -0.0394,
+      -0.0537,
+      -0.144
+     ]
+    },
+    {
+     "t": "2026-12-23",
+     "xyz": [
+      -0.0564,
+      -0.0458,
+      -0.1478
+     ]
+    },
+    {
+     "t": "2026-12-30",
+     "xyz": [
+      -0.0734,
+      -0.0379,
+      -0.1515
+     ]
+    },
+    {
+     "t": "2027-01-06",
+     "xyz": [
+      -0.0905,
+      -0.03,
+      -0.1552
+     ]
+    },
+    {
+     "t": "2027-01-13",
+     "xyz": [
+      -0.1075,
+      -0.0221,
+      -0.1589
+     ]
+    },
+    {
+     "t": "2027-01-20",
+     "xyz": [
+      -0.1245,
+      -0.0142,
+      -0.1626
+     ]
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "guess": "g7",
+  "steps": [
+   "By 2026-12-20: Swap this weekend's hike for a beginner woodworking session at a local community workshop or makerspace. Post about building your first wooden bookshelf.",
+   "By 2026-12-30: Practise hand-cut dovetail joints with a saw and chisel. Post your progress, sawdust and mistakes included, and keep your writing posts going.",
+   "By 2027-01-08: Finish a small walnut piece and post it: sanded, oiled, made from rough planks. Then send Ben the first message before you meet on 2027-01-12."
+  ],
+  "first_message": "Ben, we both write dialogue by listening to people on the bus. I've just started woodworking and saw you do it too. Want to swap a scene for a sawdust tip? My novel draft is terrible and so is my first dovetail joint."
+ },
+ "final_words": "I found a way: if you swap some of your hiking time for woodworking, your path should cross with Ben Okafor's around **12 January 2027**.\n\n**Why:** you and Ben already both post about creative writing, and woodworking is one of his recent interests. Hiking is the one interest of yours he doesn't share. Of the 7 changes I tested over two rounds, this was the only one that led to a meeting. It also beat the closeness target: a score of 0.046 against a goal of under 0.05 (lower is closer).\n\n**Your plan:**\n1. **By 20 Dec:** go to a beginner woodworking session at a community workshop instead of hiking this weekend. Post about building your first wooden bookshelf.\n2. **By 30 Dec:** practise hand-cut dovetail joints (a classic interlocking wood joint) with a saw and chisel. Post your progress, mistakes included, and keep posting about your writing.\n3. **By 8 Jan:** finish a small walnut piece and post it. Then send Ben the message below, before 12 Jan.\n\n**First message to Ben:**\n> \"Ben, we both write dialogue by listening to people on the bus. I've just started woodworking and saw you do it too. Want to swap a scene for a sawdust tip? My novel draft is terrible and so is my first dovetail joint.\"\n\nOne of the three test posts (about sanding and oiling a walnut table) came across as being about pottery rather than woodworking. Make your real posts say clearly that you're working with wood."
+}
