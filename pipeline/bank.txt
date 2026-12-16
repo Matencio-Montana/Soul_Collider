@@ -1,0 +1,432 @@
+# climbing
+Finally sent the purple route after three weeks of falling off it.
+My forearms are useless today but the climbing gym was worth it.
+Planning a weekend of outdoor climbing if the rock stays dry.
+Learning to trust my feet on tiny holds instead of pulling with my arms.
+Anyone else obsessed with how much of climbing is problem solving?
+Bought my own rope and harness, no going back now.
+Spent the evening working out the beta for one overhanging move.
+Grip strength is the thing holding me back on every climb.
+# robotics
+Our robot arm picked up an egg without breaking it today.
+Spent all night tuning motor controllers and I regret nothing.
+Building a small walking robot out of cheap servos.
+Robots are easy until they have to touch the real world.
+The gripper works in simulation and fails on every real object.
+Wrote a path planner for my robot arm this weekend.
+Got the sensors and motors talking to each other at last.
+Teaching a robot to open a door is humbling.
+# prosthetics and robot hands
+Reading about prosthetic hands that give a sense of touch back.
+Designing fingers for a robot hand, tendons are so hard to copy.
+Met someone who tests bionic hands, the grip control is incredible.
+3D printed a prosthetic finger joint and it actually bends.
+How does a hand know how hard to squeeze? Building one to find out.
+Muscle signals can drive a bionic hand with only a few sensors.
+Trying to make a robot hand hold a climbing grip.
+The thumb is the hardest part of any artificial hand.
+# machine learning
+Trained my first neural network that beats the simple baseline.
+Half of machine learning is cleaning data, the other half is waiting.
+Reading about embeddings and how meaning turns into geometry.
+My model was cheating, the label was hidden in the file name.
+Fine-tuning a small language model on my own notes.
+Finally understood attention by writing it from scratch.
+Looking for people to read machine learning papers with.
+The loss went down all night and I slept like a baby.
+# neuroscience
+The brain predicts what it sees before the eyes report it.
+Spent the day looking at recordings from a few hundred neurons.
+Reading about how sleep helps memories settle.
+Why does music give us chills? The neuroscience is fascinating.
+Brain plasticity in adults is stranger than I was taught.
+Went to a talk on how the motor cortex plans a movement.
+Started a course on computational neuroscience.
+Our sense of time is something the brain makes up.
+# psychology
+Reading about why we remember unfinished tasks better.
+Habits stick when the trigger is obvious, not when you are motivated.
+Fascinated by how groups make worse decisions than individuals.
+Started studying attachment theory and now I see it everywhere.
+The way a question is asked changes the answer people give.
+Trying to understand why I procrastinate on things I like.
+Read a great study on loneliness in big cities.
+People overestimate how much others notice their mistakes.
+# meditation
+Ten minutes of meditation this morning and the day felt slower.
+Back from a silent retreat, words feel loud.
+Noticing my breath is harder than any workout.
+Day thirty of meditating and I finally stopped checking the timer.
+Trying walking meditation in the park before work.
+I thought meditation meant no thoughts, it just means noticing them.
+Looking for a small group to sit quietly with once a week.
+A short body scan before bed fixed my sleep.
+# yoga
+Held crow pose for five whole seconds today.
+Morning yoga on the balcony before the city wakes up.
+My hips have opinions about this yoga class.
+Started yoga teacher training this month.
+Slow yoga is harder than fast yoga, fight me.
+Yoga fixed the back pain my desk gave me.
+Learning to breathe through the uncomfortable poses.
+Found a tiny yoga studio with the kindest teacher.
+# running
+Ran ten kilometres without stopping for the first time.
+Signed up for a spring marathon, what have I done.
+Nothing clears my head like a run in the rain.
+My running shoes have more kilometres than my car this month.
+Slow runs are the secret to getting faster.
+Joined a running club and made it to the coffee part.
+Sunrise run along the river, best start to the day.
+Training for hills and my legs have filed a complaint.
+# cycling
+Cycled to the coast and back, legs are jelly.
+Rebuilt my old steel bike from the frame up.
+Commuting by bike saved me an hour and my mood.
+Planning a bike trip across three countries next summer.
+Finally learned to fix a puncture in under ten minutes.
+Climbing that hill by bike never gets easier, only faster.
+Looking for a relaxed Sunday cycling group.
+Packed a tent on the bike and just started riding.
+# hiking
+Walked above the clouds this morning.
+Planning a five day hike from hut to hut.
+New hiking boots, same old blisters.
+The best views are always one more hill away.
+Got lost on the trail and found a waterfall.
+Anyone up for a long hike this weekend?
+Carrying everything I need on my back feels like freedom.
+Saw a family of deer at sunrise on the ridge.
+# bird watching
+Saw a kingfisher today, a flash of blue and gone.
+Keeping a list of every bird I hear from my window.
+Got up at five to watch geese leave for the winter.
+Learned to tell two warblers apart by song alone.
+My first owl! It just stared at me.
+Bought binoculars and lost every weekend to bird watching.
+Counting birds for the winter survey with the local group.
+The wetlands were full of herons this morning.
+# gardening
+First tomatoes from the balcony, tiny but mine.
+Planted garlic today, see you next summer.
+The slugs are winning the war for my lettuce.
+Got an allotment after two years on the waiting list.
+Compost is the most satisfying thing I have ever made.
+Saving seeds from this year's beans for next spring.
+Talking to my plants and they are doing great.
+Mixing flowers with vegetables to bring the bees back.
+# beekeeping
+Opened my first hive today and stayed almost calm.
+The bees made it through the winter!
+Harvested honey and everything in the kitchen is sticky.
+Watching bees dance to share directions never gets old.
+Joined the local beekeepers, they adopted me in an hour.
+Found the queen on the third try.
+Planting wildflowers near the hive for spring.
+A beehive is one animal made of thousands.
+# climate and ecology
+Helped plant four hundred trees this weekend.
+Reading about how fast rivers recover once a dam is gone.
+Measured soil carbon in a field all day, muddy and happy.
+The local wetland is coming back and so are the frogs.
+Trying to understand climate models without panicking.
+Volunteering on a rewilding project this spring.
+Mapped the hottest streets in our city, trees matter so much.
+An ecosystem is a set of relationships, not a list of species.
+# renewable energy
+Put solar panels on the shed and it runs my tools.
+Visited a wind farm, the blades are longer than a plane.
+Working out how to store summer sun for winter heating.
+Our building is trying to start an energy cooperative.
+Batteries are the real bottleneck for clean power.
+Built a tiny wind turbine from an old motor.
+Heat pumps are quietly brilliant.
+Balancing a power grid is like juggling with the lights on.
+# electronics
+Soldered my first circuit board and no smoke came out.
+Made a weather station from a cheap microcontroller.
+Found the bug, it was a loose wire, it is always a loose wire.
+Repaired an old radio and it picked up a station at once.
+Designing my own keyboard, send help.
+My desk is now mostly resistors.
+Teaching kids to build blinking lights was the best day.
+Finally bought an oscilloscope and I can see everything.
+# 3d printing
+Printed a replacement part that has not been sold in years.
+Fourteen hours in and the print came loose, again.
+Designed a lamp and printed it in one night.
+Printing tools for my neighbour's workshop.
+Flexible filament changed what I can make.
+Learning to model parts so they print without supports.
+My 3D printer runs more than my oven.
+Printed tiny houses for my sister's board game.
+# woodworking
+Cut my first dovetail joint and it nearly fits.
+Made a chair that holds an actual person.
+The smell of fresh oak shavings is my favourite thing.
+Sharpening chisels is oddly peaceful.
+Turned a fallen branch into a spoon.
+Building a table for my parents by hand.
+Measure twice, cut once, still wrong.
+Learning Japanese joinery, no nails at all.
+# ceramics
+My first bowl off the wheel is a bit of a plate.
+Opened the kiln and the blue glaze finally worked.
+Clay teaches patience whether you want it or not.
+Made six mugs and kept the ugliest one.
+Throwing pots on a Tuesday night is my therapy.
+Trying glazes made from wood ash.
+Joined a shared pottery studio around the corner.
+Cracks in the bowl, filled them with gold.
+# painting
+Spent the whole day mixing one green.
+Painting the same window every morning for a month.
+Switched from oil to watercolour and lost all control.
+Left the painting unfinished and it is better that way.
+Went to the gallery just to look at one painting.
+Learning to paint light instead of things.
+Started a huge canvas and I am scared of it.
+Painting outside with frozen fingers was worth it.
+# photography
+Shot a whole roll of film and only two photos are good. Worth it.
+Got up for the fog and the city looked like a dream.
+Photographing strangers is teaching me to talk to people.
+Developed my own film in the bathroom.
+One lens, one month, no excuses.
+Waited an hour for someone in a red coat to walk past.
+Printing my photos made me see them properly.
+Night photography walk this Friday if anyone wants to join.
+# film making
+Wrapped our short film after four freezing nights.
+Editing is where the film actually gets written.
+Writing a script set entirely in one lift.
+Borrowed a camera and made a documentary about my street.
+Looking for someone to do sound on a tiny film.
+Our film got into a small festival!
+Shot the final scene in one long take.
+Good sound matters more than a good camera.
+# theatre
+First rehearsal tonight and nobody knows their lines.
+Playing the villain is so much more fun.
+Built a whole forest on stage out of cardboard.
+The audience laughed at a line that was never funny before.
+Writing a play for two actors and one chair.
+Opening night nerves are the best kind.
+Joined a community theatre to meet people, got a lead role.
+Directing for the first time and learning to say less.
+# improv comedy
+Did improv for the first time and played a nervous lamp.
+Saying yes on stage is changing how I talk off stage.
+Our improv team bombed and we laughed all the way home.
+Trying stand-up next week, five minutes of terror.
+The best scenes happen when you stop trying to be funny.
+Improv class is the highlight of my week.
+Listening is the whole trick in comedy.
+Made a room of strangers laugh tonight.
+# dance
+Three hours of salsa and I forgot about work completely.
+Learning tango, it is mostly walking and trust.
+Contemporary dance class left bruises in new places.
+Danced until the lights came on.
+Finally relaxed enough to follow the music.
+Choreographing a piece for five friends.
+Swing dancing is the friendliest room in the city.
+My body remembers the steps before I do.
+# jazz
+Stayed for the late set and the drummer was unreal.
+Learning to improvise over a simple blues.
+My jazz trio played its first gig to twelve people.
+Listening to the same solo fifty times to learn it.
+Jazz makes sense once you hear the conversation in it.
+Bought an old saxophone, sorry neighbours.
+Sunday jam session, all levels welcome.
+Wrong notes are only wrong if you stop.
+# electronic music
+Made a whole track from the sound of my fridge.
+My synthesizer collection is now a problem.
+Played a live set with no laptop for the first time.
+Programming drum patterns on the train.
+Built a small synth from a kit and it screams beautifully.
+Field recordings from the station became a bass line.
+Looking for someone to make ambient music with.
+Four hours on one kick drum and it is perfect.
+# choir and singing
+Forty people singing one chord gave me goosebumps.
+Joined a choir without reading a note of music.
+Singing lessons are mostly learning to breathe.
+Our choir is doing a concert in an old church.
+Found the harmony by ear tonight.
+Singing with others fixes a bad day every time.
+Warming up my voice in the car, people are staring.
+Learning old folk songs from my grandmother.
+# creative writing
+Wrote five hundred words and deleted four hundred.
+My character refuses to do what the plot needs.
+Started a short story about a lighthouse with no sea.
+Writing before breakfast, before the doubts wake up.
+Joined a writing group and read my work aloud.
+Finished the first draft of my novel, it is terrible, I am thrilled.
+Writing dialogue by listening to people on the bus.
+A rejection letter today, but a kind one.
+# poetry
+Wrote a poem on a receipt and it is the best one yet.
+Reading one poem every night before sleep.
+Open mic tonight, my hands were shaking.
+A poem is finished when nothing else can be removed.
+Translating a poem and losing something each time.
+Swapped poems with a stranger by post.
+Found a line I loved and built a poem around it.
+Poetry is the shortest way to say the difficult thing.
+# book clubs and novels
+Read until three in the morning, no regrets, some regrets.
+Our book club argued about the ending for two hours.
+Rereading a novel from school and it is a different book now.
+Trying to read one book from every country.
+The library had a first edition and let me hold it.
+Found a novel where the city is the main character.
+Started a tiny book club with four neighbours.
+I buy books faster than I can read them.
+# philosophy
+Reading the Stoics on a delayed train felt right.
+What do we owe people who are not born yet?
+Argued about free will until the cafe closed.
+Is a ship the same ship if you replace every plank?
+Philosophy club is the only place I am happy to be wrong.
+Reading about what makes a life meaningful.
+Trying to write down what I actually believe.
+A good question has kept me awake all week.
+# ai ethics
+Who is responsible when an algorithm makes the decision?
+Testing a hiring model and it learned all our old biases.
+Reading about how to give people a say in the AI they live with.
+Fairness has twenty definitions and they disagree.
+Wrote to my representative about facial recognition.
+Safety work on AI needs more than engineers.
+A model that cannot explain itself should not judge people.
+Running a workshop on AI and human dignity.
+# history
+Spent the day in the archive with letters from 1840.
+Tracing the old city walls through modern streets.
+Reading about ordinary people in a very unusual year.
+Found my great grandfather in a ship's passenger list.
+Old maps tell you what people were afraid of.
+Volunteering on an archaeological dig this summer.
+History podcasts have replaced music for me.
+The past is closer than it looks in this town.
+# languages
+Ordered dinner in Japanese and got what I wanted.
+Learning Portuguese through songs.
+I dreamed in my second language last night.
+Some words just do not translate and I love that.
+Language exchange tonight, my grammar is a crime scene.
+Practising Arabic letters on every napkin.
+Understood a joke in Italian without help.
+Speaking badly is the only way to speak well later.
+# cooking
+Made fresh pasta and flour is everywhere.
+Finally cooked my grandmother's stew the way she did.
+Learning to cook without recipes, mostly by tasting.
+Made dumplings for twelve people tonight.
+A sharp knife changed my life.
+Cooking for friends is how I say things.
+Trying one new vegetable every week.
+The sauce took six hours and vanished in ten minutes.
+# baking and bread
+My sourdough finally has proper holes.
+Fed the starter before I fed myself.
+Croissants take three days and I would do it again.
+The whole building smells of fresh bread, sorry, not sorry.
+Baked rye bread from a very old recipe.
+Learning how flour changes with the weather.
+Sold my first loaves at the market.
+Kneading dough is better than any stress ball.
+# fermentation
+My kimchi exploded a little.
+Started a batch of kombucha and named it.
+Making miso, see you in a year.
+Microbes are doing all the cooking in my kitchen.
+Pickled everything in the fridge this weekend.
+Learning the chemistry behind fermentation.
+Swapping cultures with someone across town.
+Jars bubbling on every shelf, I am very happy.
+# coffee
+Found a roaster around the corner and I am in trouble.
+Tasting coffee side by side, this one really is like blueberries.
+Dialled in the espresso after nine attempts.
+Roasting beans at home set off the smoke alarm.
+Quiet cafe, good coffee, no laptop.
+Learning latte art, so far only clouds.
+Visited a coffee farm and saw how hard it is.
+My morning coffee ritual is the best part of the day.
+# chess
+Lost to a ten year old at chess club, deserved.
+Studying endgames because I keep throwing away wins.
+Played chess in the park with a stranger for three hours.
+Found a beautiful sacrifice and then blundered.
+Finally broke my rating record.
+Learning one opening properly instead of ten badly.
+Chess is a conversation where both people lie.
+Solving chess puzzles on the bus every morning.
+# board games
+Game night ran until two and friendships survived.
+Designing a board game about running a lighthouse.
+Taught six beginners a three hour strategy game.
+Cooperative games are better, we all lose together.
+Testing my own card game, the rules broke in minutes.
+Found a board game cafe with a wall of games.
+Looking for a regular group for long strategy games.
+Painted every tiny figure in the box.
+# video games and game design
+Released a tiny game made in one weekend.
+Designing a level where the player cannot die.
+Good game design is teaching without words.
+Replaying a game from my childhood with my brother.
+Our game jam team had no sleep and one good idea.
+Making a game about two people missing each other.
+Spent all day making one jump feel right.
+Pixel art is harder than it looks.
+# startups
+Quit my job to build the thing I keep talking about.
+Our first paying customer! Ten pounds, framed.
+Talked to thirty users and threw away the plan.
+Looking for a co-founder who likes hard problems.
+Pitched to a room of investors and survived.
+We shipped it broken and people used it anyway.
+Building a company is mostly writing emails.
+Learning to say no to good ideas.
+# volunteering and community
+Served lunch to eighty people at the community kitchen.
+Started a tool library with my neighbours.
+Volunteering at the shelter, I get more than I give.
+Our street party brought out people I had never met.
+Helping older neighbours with their phones on Saturdays.
+Organising a clothes swap in the community hall.
+Small local groups get so much done.
+Teaching a free class at the library every week.
+# teaching
+A student explained it back better than I taught it.
+First day teaching maths and I loved it.
+Planning lessons on a Sunday with far too much tea.
+The quiet kid at the back asked the best question.
+Mentoring a first year student is teaching me a lot.
+You only understand something once you have taught it.
+Making science experiments from kitchen things for my class.
+Running a coding club for teenagers after school.
+# astronomy
+Saw Saturn's rings through my own telescope.
+Drove two hours to find a properly dark sky.
+Photographed a galaxy from my back garden.
+The light I saw tonight left before humans existed.
+Waiting for clouds to move is most of astronomy.
+Meteor shower tonight, bring a blanket.
+Joined the local astronomy club and looked at the Moon for hours.
+Reading about planets around other stars.
+# sailing and the sea
+First time sailing overnight, the stars were absurd.
+Learned to tie a bowline behind my back.
+Swimming in the sea in December, completely awake now.
+Helping restore an old wooden boat.
+The wind died and we talked for four hours.
+Planning to cross the Channel under sail.
+Diving in cold water and seeing seals.
+The sea makes every problem the right size.

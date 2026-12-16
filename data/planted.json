@@ -1,0 +1,62 @@
+[
+ {
+  "a": "p0031",
+  "b": "p0038",
+  "weeks": 5.2,
+  "kind": "collision"
+ },
+ {
+  "a": "p0003",
+  "b": "p0016",
+  "weeks": 5.9,
+  "kind": "collision"
+ },
+ {
+  "a": "p0006",
+  "b": "p0033",
+  "weeks": 4.1,
+  "kind": "collision"
+ },
+ {
+  "a": "p0014",
+  "b": "p0029",
+  "weeks": 5.0,
+  "kind": "collision"
+ },
+ {
+  "a": "p0015",
+  "b": "p0026",
+  "weeks": 4.1,
+  "kind": "collision"
+ },
+ {
+  "a": "p0022",
+  "b": "p0024",
+  "weeks": 5.1,
+  "kind": "collision"
+ },
+ {
+  "a": "p0035",
+  "b": "p0043",
+  "weeks": 3.6,
+  "kind": "near_miss"
+ },
+ {
+  "a": "p0013",
+  "b": "p0018",
+  "weeks": 3.4,
+  "kind": "near_miss"
+ },
+ {
+  "a": "p0040",
+  "b": "p0048",
+  "weeks": 5.4,
+  "kind": "near_miss"
+ },
+ {
+  "a": "p0044",
+  "b": "p0050",
+  "weeks": 5.0,
+  "kind": "near_miss"
+ }
+]
