@@ -1,0 +1,32 @@
+[project]
+name = "soul-collider"
+version = "0.1.0"
+description = "Collision Detector: finds people whose interests are converging"
+requires-python = "==3.13.*"
+# Exact pins. Change versions with `uv add`, never by hand-installing.
+dependencies = [
+    "anthropic==2.21.0",
+    "modal==1.7.0",
+    "numpy==2.5.5",
+    "plotly==7.2.0",
+    "python-dotenv==1.2.4",
+    "scikit-learn==1.10.0",
+    "scipy==1.18.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+# Large (PyTorch). Installed in the Modal image; locally only for the fallback.
+embed = [
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+    "transformers==5.27.1",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.13.16"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
