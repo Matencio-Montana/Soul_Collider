@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Soul Collider preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1017;color:#e8eaf0;font:15px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:1fr 360px;height:100vh}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#p{flex:1;min-height:0}
+header{padding:14px 20px 0}
+h1{font-size:19px;margin:0}
+header p{margin:2px 0;color:#a3aabb}
+.bar{display:flex;gap:14px;align-items:center;padding:12px 20px 16px}
+.bar input{flex:1;accent-color:#ffc914}
+button{font:inherit;color:inherit;background:#1b2130;border:1px solid #333c50;border-radius:8px;cursor:pointer}
+#play{padding:7px 18px;min-width:84px}
+#when{min-width:190px;font-variant-numeric:tabular-nums}aside{border-left:1px solid #232a3a;padding:14px;overflow:auto}
+.card{display:block;width:100%;text-align:left;padding:10px 12px;margin:0 0 8px;border-left:4px solid var(--c)}
+.card[aria-pressed=true]{background:#263049}
+.card small{color:#a3aabb;display:block}
+#d{border-top:1px solid #232a3a;margin-top:12px;padding-top:12px}
+#d h2{font-size:16px;margin:0 0 6px}
+#d h3{font-size:14px;margin:12px 0 2px}
+#d ul{margin:0;padding-left:18px;color:#c7ccd8}
+.w{background:#1b2130;padding:8px 10px;border-radius:8px}
+@media(max-width:800px){body{display:block;height:auto;overflow-x:hidden}
+#p{height:55vh;flex:none}aside{border:0}}
+</style>
+
+<main>
+<header><h1 id="title"></h1><p>Each dot is a person. Dots move as interests change. Pick a pair to follow it.</p></header><div id="p"></div>
+<div class="bar"><button id="play">Pause</button><input id="s" type="range" min="0" max="34" step="0.1" value="0" aria-label="Time"><span id="when"></span></div>
+</main>
+<aside><div id="l"></div><div id="d" aria-live="polite"></div></aside>
+
+<script>__PLOTLY__</script>
+<script>
+const D=__DATA__,C=["#ff6b4a","#2fd3d8","#ffc914","#b58cf0","#8ccf4d","#ff8ac0"];
+const $=i=>document.getElementById(i);
+$("title").textContent=`Soul Collider: ${D.names.length} simulated people, ${D.pairs.length} detected collisions`;
+let t=0,run=true,sel=0,last=0;
+const at=(p,t)=>{const i=Math.min(33,Math.floor(t)),f=t-i,a=D.xyz[p][i],b=D.xyz[p][i+1];return a.map((v,k)=>v+(b[k]-v)*f)};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function trail(p,t){const o=[];for(let k=Math.max(0,t-10);k<t;k+=.5)o.push(at(p,k));o.push(at(p,t));return o}
+const cols=r=>[0,1,2].map(k=>r.map(q=>q&&q[k]));
+function traces(){const q=D.pairs[sel],all=cols(D.xyz.map((_,i)=>at(i,t))),A=trail(q.a,t),B=trail(q.b,t),T=cols([...A,null,...B]),E=cols([A.at(-1),B.at(-1)]);
+const i=Math.min(33,Math.floor(t)),d=q.dist[i]+(q.dist[i+1]-q.dist[i])*(t-i),near=Math.max(0,1-d/Math.max(...q.dist));
+return [{x:all[0],y:all[1],z:all[2],mode:"markers",type:"scatter3d",text:D.names,hoverinfo:"text",marker:{size:3.5,color:"#8b93a7",opacity:.5}},
+{x:T[0],y:T[1],z:T[2],mode:"lines",type:"scatter3d",hoverinfo:"skip",line:{width:6,color:C[sel%C.length]}},
+{x:E[0],y:E[1],z:E[2],mode:"lines+markers+text",type:"scatter3d",text:[q.na,q.nb],textposition:["top center","bottom center"],textfont:{color:"#fff",size:13},hoverinfo:"text",marker:{size:7+6*near,color:C[sel%C.length]},line:{width:1+11*near*near,color:"#fff"}}]}
+const f=D.xyz.flat(),ax=k=>({range:[Math.min(...f.map(v=>v[k]))-.03,Math.max(...f.map(v=>v[k]))+.03],title:{text:""},showticklabels:false,gridcolor:"#1d2433",zeroline:false,showbackground:false,showspikes:false});
+const L={paper_bgcolor:"#0d1017",showlegend:false,margin:{l:0,r:0,t:0,b:0},uirevision:1,scene:{xaxis:ax(0),yaxis:ax(1),zaxis:ax(2),aspectmode:"cube",camera:{eye:{x:1.15,y:1.15,z:.75}}}};
+function draw(){Plotly.react("p",traces(),L,{displayModeBar:false,responsive:true});
+$("s").value=t;
+  const w=Math.round(t)-26;
+$("when").textContent=D.days[Math.round(t)]+(w>0?" (prediction)":w==0?" (today)":"")}
+function pick(i,go){sel=i;
+document.querySelectorAll(".card").forEach((c,k)=>c.setAttribute("aria-pressed",k==i));
+const q=D.pairs[i],ul=e=>"<ul>"+e.map(x=>"<li>"+esc(x.text)+"</li>").join("")+"</ul>";
+$("d").innerHTML="<h2>"+esc(q.na+" + "+q.nb)+"</h2><p class=w>"+(q.reason?esc(q.reason):"The intro goes here once the Claude agent has run.")+"</p><h3>"+esc(q.na)+" posted</h3>"+ul(q.ea)+"<h3>"+esc(q.nb)+" posted</h3>"+ul(q.eb);if(go){t=12;run=true;
+$("play").textContent="Pause"}draw()}
+$("l").innerHTML=D.pairs.map((q,i)=>"<button class=card style='--c:"+C[i%C.length]+"'>"+esc(q.na+" + "+q.nb)+"<small>"+[...new Set([...q.ea,...q.eb].map(e=>e.topic))].map(esc).join(" + ")+"</small><small>Meet before "+q.meet+"</small></button>").join("");
+document.querySelectorAll(".card").forEach((c,i)=>c.onclick=()=>pick(i,true));
+$("play").onclick=()=>{if(t>=34)t=0;run=!run;
+$("play").textContent=run?"Pause":"Play"};
+$("s").oninput=e=>{t=+e.target.value;run=false;
+$("play").textContent="Play";draw()};
+function loop(n){if(run&&n-last>60){t=Math.min(34,t+.15);last=n;if(t>=34){run=false;
+$("play").textContent="Replay"}draw()}requestAnimationFrame(loop)}
+pick(0);requestAnimationFrame(loop);
+</script>
+</html>
