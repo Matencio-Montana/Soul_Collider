@@ -17,6 +17,8 @@ uv run --locked python viz/page.py
 
 Then open `viz/out/demo.html` in a browser, click **Start**, and use the left and right arrow keys to move through the five steps. The space between two names is the distance between their interests in the 3D view, so the names slide together as their interests converge.
 
+For the second page, also run `uv run --locked python viz/match.py`. Then **Try it yourself** on the last step opens it: all matches, a profile from a simulated inbox, and **Find my match**, a replay of saved agent runs.
+
 No account, key or internet connection is needed to view the page.
 
 **Backup view:** `uv run --locked python -m pipeline.preview` builds a simpler 3D view and opens it in your browser.
@@ -88,7 +90,7 @@ The embeddings, paths, collisions and predictions are all computed. The detector
 ## Built with
 
 - **Claude** (`claude-opus-5-5`): the agent and its intros
-- **Modal**: embeddings on a cloud GPU (T4)
+- **Modal**: embeddings on a cloud GPU (T4), and parallel CPU containers that embed the test posts for Find my match
 - **Python, NumPy, scikit-learn**: paths and detection
 - **Canvas and plain JavaScript**: the demo page (Plotly is only used for the backup view)
 

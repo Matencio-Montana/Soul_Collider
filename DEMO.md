@@ -2,27 +2,31 @@
 
 Total: 120 seconds. Speak slowly. The words in the table are enough, do not add more.
 
-The demo is one page with five steps. **Right arrow** goes to the next step, **Left arrow** goes back. You can also click **Next**, or a step name at the top right. **Space** plays or pauses in steps 2 and 4.
+The demo is two pages. **Part 1** (`demo.html`) shows how it works. **Part 2** (`match.html`) shows the product for a user. The button **Try it yourself** on the Proof step opens part 2.
+
+In part 1, use **Right arrow**, **Next**, or a step name at the top right. We skip "What if" in the video, because Find my match shows the same idea.
 
 ## Script
 
-| Time | Step | Do | Say |
+| Time | Screen | Do | Say |
 |---|---|---|---|
-| 0:00 to 0:15 (15s) | **1. Idea** | Nothing for 12 seconds. Then click **Start** | "Matchmakers pair people by who they are today. But people change. Soul Collider pairs people by where they are going. All the people here are simulated." |
-| 0:15 to 0:35 (20s) | **2. Paths** | Nothing. It plays by itself for about 12 seconds | "This is Goran, and this is Sami. The space between their names is the distance between their interests. Six months ago, they shared none. Now both are moving towards theatre and singing. The dashed line is our prediction." |
-| 0:35 to 0:55 (20s) | **3. Meet** | Press **Right arrow**. Point at "Meet before 21 January", then at the first sentence of the intro | "The maths finds who and when. Claude explains why. It has three tools: find pairs, read the posts, send the intro. If it did not read the posts first, our code refuses the intro. Here, sending is simulated." |
-| 0:55 to 1:35 (40s) | **4. What if** | Press **Right arrow**. Let the first run finish: the names move apart. Then click **What if Quinn swapped AI ethics for astronomy?** and let it play | "Some people just miss each other. Here are Vera and Quinn. On their current paths, they never get close enough to be a match. So we ask: what if? What if Quinn swapped AI ethics for astronomy? One small change, and now they meet, around January 25th. This is calculated, not a story. It gives us a second kind of reason to introduce two people." |
-| 1:35 to 2:00 (25s) | **5. Proof** | Press **Right arrow**. Stay here until the end | "Does it work? We hid 120 pairs in simulated data. It found 114, with no false pairs. We have not tested it on real people. Modal turns posts into vectors on a cloud GPU. The maths finds who and when. Claude explains why. Soul Collider: meet before your paths split." |
+| 0:00 to 0:10 (10s) | **Idea** | At the end, click **Start** | "Matchmakers pair people by who they are today. Soul Collider pairs them by where they are going. All our people are simulated." |
+| 0:10 to 0:28 (18s) | **Paths** | Nothing. It plays for about 12 seconds | "This is Goran, and this is Sami. The space between their names is the distance between their interests. Six months ago, they shared none. Now both are moving towards theatre and singing." |
+| 0:28 to 0:44 (16s) | **Meet** | Press **Right arrow** | "The maths finds who and when. Claude explains why. It must read their posts before it can write the intro. Sending is simulated." |
+| 0:44 to 1:00 (16s) | **Proof** | Click **Proof** at the top right. At the end, click **Try it yourself** | "In simulated data, we found 114 of 120 hidden pairs, with no false pairs. A Modal GPU embedded the posts. Now, what does a user see?" |
+| 1:00 to 1:10 (10s) | **All matches** | Nothing. If the chat is hidden, press **F11** | "Here are all the people who are about to meet, and why." |
+| 1:10 to 1:25 (15s) | **Create my profile** | Click the tab, then **Connect Gmail (simulated)**. It takes about 4 seconds | "This is Maya. Claude reads a simulated inbox and works out what Maya is into. The dot appears, but there is no match yet." |
+| 1:25 to 2:00 (35s) | **Find my match** | Click the tab, keep **Zeke** and **Ben**, then click **Find my match**. It plays for about 20 seconds | "So what if you already like someone? Zeke likes Ben, but their paths don't meet. Claude suggests changes, and Modal tests them in parallel. Most fail. Then one works: less hiking, more woodworking, and they meet around January 12th. Claude writes a plan and a first message. This is a replay of a real run. Soul Collider: meet before your paths split." |
 
 ## Before recording
 
 - [ ] You are on `main` with the latest version: `git switch main`, then `git pull`.
 - [ ] The data is valid: `uv run --locked python -m pipeline.check_data` prints `OK`.
-- [ ] The page is new: `uv run --locked python viz/page.py`, then open `viz/out/demo.html`.
-- [ ] You went through all five steps once. Step 3 shows Claude's intro, and the button in step 4 works.
+- [ ] Both pages are new: `uv run --locked python viz/page.py`, then `uv run --locked python viz/match.py`. Open `viz/out/demo.html`.
+- [ ] You went through both pages once. On the second page, you can see the chat on the right.
 - [ ] The browser is full screen. Notifications are off. No `.env` file or key is on screen.
 - [ ] You read the script aloud once with a timer.
-- [ ] Last thing: reload the page with **F5**, so it starts again at step 1.
+- [ ] Last thing: open `viz/out/demo.html` again, so it starts at step 1.
 
 ## If something fails
 
@@ -31,28 +35,15 @@ The demo is one page with five steps. **Right arrow** goes to the next step, **L
 | The animation is slow | Close other programs, then reload with **F5** |
 | The animation does not move | In step 2 or 4, press **Space**. If that does not help, reload with **F5** |
 | You are on the wrong step or pair | Click the step name at the top right, or the pair button in step 2 |
-| Claude's intro is missing | You have old data. See the warning about `git restore` below, then build the page again |
+| Claude's intro is missing | You have old data. Run `git pull`, then build both pages again |
 | Claude or the internet is down | Nothing to do. The intros are saved and the page works offline |
 | The page does not work | Use the backup view: `uv run --locked python -m pipeline.preview` |
-| You pass 2 minutes | Shorten step 4, not the start |
+| The chat is hidden on the second page | Press **F11** once or twice. Changing the window size brings it back. F5 does not help |
+| "No saved run for this pair" | Choose **Zeke** and **Ben**, or **Priya** and **Jonas**. Only names with ✓ have a saved run |
+| The second page does not work | Skip it, and show **What if** on the first page |
+| You pass 2 minutes | Skip Create my profile |
 
-### If step 4 does not work
-
-Skip it, and show a clip of the agent in the terminal instead. Record the clip **before** the main video. Writing all 6 intros took about 25 seconds.
-
-```bash
-uv run --locked python -m pipeline.agent --intros 6
-```
-
-Say: "Here is the agent at work. First, it finds pairs. Then it reads the posts of both people. Only then can it send an intro."
-
-**Warning:** this command calls Claude, replaces the saved intros and removes the "what if". Put the committed data back straight after, then build the page again:
-
-```bash
-git restore data/data.json
-```
-
-`git restore` also deletes any other change to that file that is not committed. Check `git status` before you start.
+**Never run a Claude agent before or during the demo.** It replaces the saved text.
 
 ## Questions judges may ask
 
@@ -69,11 +60,18 @@ It is the distance between the two people's interests in the 3D view. The closer
 Two things: Claude read that pair's posts first, and the text is two sentences. It does not check that the text is true. That is why **Full intro and posts** in step 3 shows the posts behind each intro.
 
 **What is Modal used for?**
-Embeddings only. A T4 GPU on Modal turned each post into 384 numbers. We saved the result, so the demo does not need Modal. The rest of the maths runs on a laptop.
+Two things. A T4 GPU turned each post into 384 numbers. For Find my match, CPU containers embed Claude's test posts, one container per possible future, in parallel. We saved the results, so the demo does not need Modal. The maths runs on a laptop.
+
+**Is Find my match live?**
+No. The page replays saved runs of the agent. Zeke and Ben took 7 tested futures in 2 rounds, and 1 worked.
+
+**Does it read my Gmail?**
+No. The inbox is simulated. Claude chose which emails to open and which topics fit.
 
 ## Do not say
 
-- That we run parallel branches on Modal. Modal does embeddings only.
+- That the futures run on a GPU. They run in CPU containers.
+- That we are connected to Gmail, or that the agent runs live on the page.
 - That it is accurate for real people. We never tested that.
 - That our code checks that an intro is true. It checks only the two things above.
 - That we used Cognition, unless a team member really used Windsurf or Devin.

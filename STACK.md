@@ -53,7 +53,7 @@ Run everything with `uv run --locked python <file>`.
 | Where | What |
 |---|---|
 | Laptop | Data generation, smoothing, collision detection, the "what if" search, Claude calls, visual |
-| Modal | Embeddings only (T4 GPU) |
+| Modal | Embeddings only: T4 GPU for the post bank, parallel CPU containers for Find my match |
 
 PyTorch is large, so it is not installed by default. To compute embeddings on a laptop if Modal is down:
 ```bash
